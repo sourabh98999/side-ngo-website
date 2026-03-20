@@ -14,7 +14,6 @@ export default function About() {
           </p>
         </div>
       </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
           <motion.div 
@@ -71,7 +70,7 @@ export default function About() {
               <p className="text-muted-foreground">Empowering youth and women through Computer Training, Cutting & Tailoring, Beauty Culture, and Mehndi Designing.</p>
             </div>
             <div className="bg-background border border-border p-8 rounded-2xl hover:border-accent/50 transition-colors">
-              <h3 className="text-2xl font-bold mb-4 text-accent-foreground">Micro Finance</h3>
+              <h3 className="text-2xl font-bold mb-4 text-[#ab85e0] border-t-[#ab85e0] border-r-[#ab85e0] border-b-[#ab85e0] border-l-[#ab85e0]">Micro Finance</h3>
               <p className="text-muted-foreground">Fostering financial independence via Self Help Groups (SHG), SHG federations, Income Generation, and Entrepreneurship Support.</p>
             </div>
             <div className="bg-background border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors">
