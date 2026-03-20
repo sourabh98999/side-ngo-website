@@ -1,0 +1,131 @@
+import React, { useState } from 'react';
+import { Layout } from '@/components/Layout';
+import { useProducts, useCategories } from '@/hooks/use-products';
+import { useCart } from '@/contexts/CartContext';
+import { ShoppingBag, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+export default function Products() {
+  const [activeCategory, setActiveCategory] = useState<number | undefined>(undefined);
+  const { data: categories } = useCategories();
+  const { data: products, isLoading } = useProducts(activeCategory);
+  const { addItem, items } = useCart();
+  const [addedId, setAddedId] = useState<number | null>(null);
+
+  const handleAdd = (product: any) => {
+    addItem(product);
+    setAddedId(product.id);
+    setTimeout(() => setAddedId(null), 2000);
+  };
+
+  return (
+    <Layout>
+      <div className="bg-accent/10 py-20 border-b border-border relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-1/3 h-full opacity-10 hidden md:block">
+          <img src={`${import.meta.env.BASE_URL}images/hero-products.png`} className="w-full h-full object-cover" alt="Products" />
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h1 className="text-5xl font-display font-bold text-foreground mb-6">Handmade Products</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Support our cause by purchasing beautiful handmade items crafted by the women in our skill development programs.
+          </p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row gap-8">
+        {/* Categories Sidebar */}
+        <div className="w-full md:w-64 shrink-0">
+          <div className="sticky top-24 bg-card rounded-2xl border border-border p-6 shadow-sm">
+            <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 text-primary" /> Categories
+            </h3>
+            <div className="flex flex-col gap-2">
+              <button
+                onClick={() => setActiveCategory(undefined)}
+                className={`text-left px-4 py-2 rounded-lg transition-colors ${!activeCategory ? 'bg-primary/10 text-primary font-semibold' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
+              >
+                All Products
+              </button>
+              {categories?.map(cat => (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`text-left px-4 py-2 rounded-lg transition-colors ${activeCategory === cat.id ? 'bg-primary/10 text-primary font-semibold' : 'hover:bg-muted text-muted-foreground hover:text-foreground'}`}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Product Grid */}
+        <div className="flex-1">
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3, 4, 5, 6].map(i => (
+                <div key={i} className="h-80 bg-card border border-border rounded-2xl animate-pulse"></div>
+              ))}
+            </div>
+          ) : products && products.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {products.map(product => {
+                const inCart = items.some(item => item.product.id === product.id);
+                return (
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    key={product.id} 
+                    className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300"
+                  >
+                    <div className="aspect-square bg-muted relative overflow-hidden">
+                      {product.imageUrl ? (
+                        <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-secondary/10">
+                          <ShoppingBag className="w-16 h-16 text-secondary/30" />
+                        </div>
+                      )}
+                      {!product.inStock && (
+                        <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center">
+                          <span className="bg-black text-white px-4 py-1.5 rounded-full font-bold text-sm uppercase tracking-wider">Out of Stock</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-6 flex-1 flex flex-col">
+                      <div className="text-xs text-primary font-bold uppercase tracking-wider mb-2">{product.categoryName}</div>
+                      <h3 className="text-xl font-bold mb-2">{product.name}</h3>
+                      <p className="text-muted-foreground text-sm flex-1 mb-6 line-clamp-2">{product.description}</p>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <span className="text-2xl font-display font-bold text-foreground">₹{product.price}</span>
+                        <button
+                          disabled={!product.inStock}
+                          onClick={() => handleAdd(product)}
+                          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
+                            !product.inStock ? 'bg-muted text-muted-foreground cursor-not-allowed' :
+                            addedId === product.id ? 'bg-green-500 text-white' :
+                            inCart ? 'bg-primary/20 text-primary hover:bg-primary hover:text-white' :
+                            'bg-primary text-white shadow-md shadow-primary/30 hover:scale-110'
+                          }`}
+                        >
+                          {addedId === product.id ? <Check className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}
+                        </button>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-24 bg-card rounded-2xl border border-dashed">
+              <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground opacity-30 mb-4" />
+              <h3 className="text-xl font-semibold mb-2">No products found</h3>
+              <p className="text-muted-foreground">Try selecting a different category.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </Layout>
+  );
+}
