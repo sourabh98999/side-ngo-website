@@ -41,7 +41,6 @@ export default function JoinUs() {
           </p>
         </div>
       </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
           {/* Contact Info */}
@@ -69,7 +68,9 @@ export default function JoinUs() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Phone</h4>
-                  <p className="text-muted-foreground text-sm mt-1">+91 XXXXX XXXXX</p>
+                  <p className="text-muted-foreground text-sm mt-1">011- 29957270 |
+                  +91 7042136250 |
+                  +91 9540763704</p>
                 </div>
               </div>
               <div className="flex gap-4">
