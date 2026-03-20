@@ -6,6 +6,7 @@ import {
   Users, 
   ShoppingBag, 
   ShoppingBasket,
+  Settings,
   LogOut,
   Menu
 } from 'lucide-react';
@@ -35,6 +36,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     { name: 'Team Members', path: '/admin/team', icon: Users },
     { name: 'Products', path: '/admin/products', icon: ShoppingBag },
     { name: 'Orders', path: '/admin/orders', icon: ShoppingBasket },
+    { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
   const handleLogout = async () => {

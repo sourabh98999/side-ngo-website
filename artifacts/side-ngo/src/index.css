@@ -43,33 +43,33 @@
 }
 
 :root {
-  /* Soft Pastel Theme for SIDE NGO */
-  --background: 0 0% 100%;
-  --foreground: 220 20% 20%;
+  /* One shade darker Pastel Theme for SIDE NGO */
+  --background: 340 15% 96%;
+  --foreground: 220 25% 15%;
   
-  /* Soft Pink */
-  --primary: 340 75% 75%;
+  /* Deeper Soft Pink */
+  --primary: 340 70% 62%;
   --primary-foreground: 0 0% 100%;
   
-  /* Soft Purple */
-  --secondary: 265 65% 82%;
-  --secondary-foreground: 265 50% 25%;
+  /* Deeper Soft Purple */
+  --secondary: 265 60% 70%;
+  --secondary-foreground: 0 0% 100%;
   
-  /* Mint Green */
-  --accent: 160 55% 80%;
-  --accent-foreground: 160 60% 20%;
+  /* Deeper Mint Green */
+  --accent: 160 50% 65%;
+  --accent-foreground: 0 0% 100%;
   
-  --muted: 340 20% 97%;
-  --muted-foreground: 220 10% 45%;
+  --muted: 340 18% 91%;
+  --muted-foreground: 220 12% 42%;
   
-  --card: 0 0% 100%;
-  --card-foreground: 220 20% 20%;
+  --card: 0 0% 98%;
+  --card-foreground: 220 25% 15%;
   
-  --border: 340 20% 90%;
-  --input: 340 20% 90%;
-  --ring: 340 75% 75%;
+  --border: 340 18% 84%;
+  --input: 340 18% 84%;
+  --ring: 340 70% 62%;
   
-  --destructive: 0 80% 65%;
+  --destructive: 0 80% 58%;
   --destructive-foreground: 0 0% 100%;
 
   --radius: 0.75rem;
