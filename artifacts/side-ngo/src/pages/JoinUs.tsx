@@ -79,7 +79,7 @@ export default function JoinUs() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Email</h4>
-                  <p className="text-muted-foreground text-sm mt-1">info@sidehomes.org</p>
+                  <p className="text-muted-foreground text-sm mt-1">sidevinayabhawan@gmail.com</p>
                 </div>
               </div>
             </div>
