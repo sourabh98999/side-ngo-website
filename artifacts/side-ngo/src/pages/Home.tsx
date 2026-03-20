@@ -158,7 +158,7 @@ export default function Home() {
           </div>
           <div className="flex items-center bg-card px-8 lg:px-16 py-16">
             <div className="max-w-lg">
-              <span className="text-primary font-semibold text-sm uppercase tracking-wider">Who We Are</span>
+              <span className="text-primary font-semibold uppercase tracking-wider text-[18px]">Who We Are</span>
               <h2 className="text-3xl md:text-4xl font-display font-bold mt-3 mb-6">
                 Society for Integrated Development Through Empowerment
               </h2>
