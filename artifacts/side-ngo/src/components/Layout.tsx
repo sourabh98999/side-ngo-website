@@ -278,7 +278,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <div>
                     <p className="text-xs text-white/40 uppercase tracking-wider mb-0.5">Address</p>
                     <p className="text-sm text-white/70">
-                      {settings?.contact_address || 'New Delhi, India'}
+                      {settings?.contact_address || '19/564 DDA Flats, Vinaya Bhawan, Madangir New Delhi 110062'}
                     </p>
                   </div>
                 </li>
