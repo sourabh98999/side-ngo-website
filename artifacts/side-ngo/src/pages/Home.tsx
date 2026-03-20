@@ -182,7 +182,7 @@ export default function Home() {
       <section className="py-24 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">What We Do</span>
+            <span className="text-primary font-semibold uppercase tracking-wider text-[18px]">What We Do</span>
             <h2 className="text-3xl md:text-4xl font-display font-bold mt-3 mb-4">Our Core Programs</h2>
             <p className="text-muted-foreground text-lg">
               We focus on sustainable development through integrated approaches that empower communities from within.
