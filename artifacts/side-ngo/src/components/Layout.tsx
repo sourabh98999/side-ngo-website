@@ -242,10 +242,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <div>
                     <p className="text-xs text-white/40 uppercase tracking-wider mb-0.5">Email</p>
                     <a
-                      href={`mailto:${settings?.contact_email || 'info@sidehomes.org'}`}
+                      href={`mailto:${settings?.contact_email || 'sidevinayabhawan@gmail.com'}`}
                       className="text-sm text-white/70 hover:text-primary transition-colors"
                     >
-                      {settings?.contact_email || 'info@sidehomes.org'}
+                      {settings?.contact_email || 'sidevinayabhawan@gmail.com'}
                     </a>
                   </div>
                 </li>
