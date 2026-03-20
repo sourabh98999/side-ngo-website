@@ -95,9 +95,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9 }}
             >
-              <span className="inline-block py-1.5 px-4 rounded-full bg-primary/25 border border-primary/40 text-white font-semibold text-sm mb-6 uppercase tracking-wider backdrop-blur-sm">
-                Since 1975 · New Delhi
-              </span>
+              <span className="inline-block py-1.5 px-4 rounded-full bg-primary/25 border border-primary/40 text-white font-semibold text-sm mb-6 uppercase tracking-wider backdrop-blur-sm">Since 1975</span>
               <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
                 Working Towards a<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-300">Brighter Future</span>
@@ -123,7 +121,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── Impact Stats ── */}
       <section className="py-20 bg-card border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -147,7 +144,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── Emotional Photo + About Strip ── */}
       <section className="py-0 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px]">
@@ -182,7 +178,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── All 6 Programs ── */}
       <section className="py-24 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -220,7 +215,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── Children Photo Strip ── */}
       <section className="relative h-80 overflow-hidden">
         <img
@@ -236,7 +230,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── Latest Events ── */}
       <section className="py-24 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -307,7 +300,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── Handmade Products ── */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -390,7 +382,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── Join Us CTA ── */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0">
