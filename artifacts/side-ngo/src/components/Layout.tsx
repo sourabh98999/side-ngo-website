@@ -255,12 +255,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </div>
                   <div>
                     <p className="text-xs text-white/40 uppercase tracking-wider mb-0.5">Phone</p>
-                    <a
-                      href={`tel:${settings?.contact_phone || ''}`}
-                      className="text-sm text-white/70 hover:text-primary transition-colors"
-                    >
-                      {settings?.contact_phone || '+91 XXXXX XXXXX'}
-                    </a>
+                    {settings?.contact_phone ? (
+                      <a
+                        href={`tel:${settings.contact_phone}`}
+                        className="text-sm text-white/70 hover:text-primary transition-colors"
+                      >
+                        {settings.contact_phone}
+                      </a>
+                    ) : (
+                      <div className="text-sm text-white/70 space-y-0.5">
+                        <p>011- 29957270</p>
+                        <p>+91 7042136250</p>
+                        <p>+91 9540763704</p>
+                      </div>
+                    )}
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
