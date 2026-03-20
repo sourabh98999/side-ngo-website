@@ -12,7 +12,7 @@ import { useCart } from '@/contexts/CartContext';
 import { format } from 'date-fns';
 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=1920&q=85&auto=format&fit=crop';
-const WOMEN_IMAGE = 'https://images.unsplash.com/photo-1609220136736-443140cffec6?w=900&q=80&auto=format&fit=crop';
+const WOMEN_IMAGE = 'https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900&q=80&auto=format&fit=crop';
 const CHILDREN_IMAGE = 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80&auto=format&fit=crop';
 const SKILL_IMAGE = 'https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?w=900&q=80&auto=format&fit=crop';
 
@@ -150,7 +150,7 @@ export default function Home() {
           <div className="relative overflow-hidden">
             <img
               src={WOMEN_IMAGE}
-              alt="Indian women being empowered through education"
+              alt="Happy rural Indian women and children"
               className="w-full h-full object-cover"
               style={{ minHeight: 320 }}
             />
