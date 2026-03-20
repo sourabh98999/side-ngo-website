@@ -305,7 +305,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-end mb-12">
             <div>
-              <span className="text-accent-foreground bg-accent/30 text-sm font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Support Our Work</span>
+              <span className="text-accent-foreground text-sm font-semibold px-3 py-1 rounded-full uppercase tracking-wider bg-[#79d2b5ab]">Support Our Work</span>
               <h2 className="text-3xl md:text-4xl font-display font-bold mt-4 mb-2">Handmade Products</h2>
               <p className="text-muted-foreground max-w-xl">
                 Beautiful handcrafted items made by skilled women from our skill development programs. Every purchase empowers a woman.
