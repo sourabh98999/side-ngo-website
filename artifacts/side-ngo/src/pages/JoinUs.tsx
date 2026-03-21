@@ -18,15 +18,29 @@ type VolunteerForm = z.infer<typeof volunteerSchema>;
 
 export default function JoinUs() {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<VolunteerForm>({
     resolver: zodResolver(volunteerSchema)
   });
 
   const onSubmit = async (data: VolunteerForm) => {
-    // In a real app, post to an endpoint. We will simulate success here as there's no API for this form.
-    await new Promise(r => setTimeout(r, 1500));
-    console.log("Volunteer application submitted:", data);
-    setIsSuccess(true);
+    setSubmitError('');
+    try {
+      const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+      const res = await fetch(`${BASE}/api/volunteer`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setSubmitError(err.error || "Submission failed. Please try again.");
+        return;
+      }
+      setIsSuccess(true);
+    } catch {
+      setSubmitError("Network error. Please check your connection and try again.");
+    }
   };
 
   return (
@@ -164,6 +178,11 @@ export default function JoinUs() {
                       {errors.message && <p className="text-destructive text-xs mt-1">{errors.message.message}</p>}
                     </div>
 
+                    {submitError && (
+                      <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3">
+                        {submitError}
+                      </div>
+                    )}
                     <button 
                       type="submit"
                       disabled={isSubmitting}

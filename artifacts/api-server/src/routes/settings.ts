@@ -15,9 +15,11 @@ async function ensureSettingsTable() {
     { key: 'facebook_url', value: '' },
     { key: 'instagram_url', value: '' },
     { key: 'youtube_url', value: '' },
-    { key: 'contact_email', value: 'info@sidehomes.org' },
-    { key: 'contact_phone', value: '+91 XXXXX XXXXX' },
-    { key: 'contact_address', value: 'New Delhi, India' },
+    { key: 'contact_email', value: 'sidevinayabhawan@gmail.com' },
+    { key: 'contact_phone', value: '011-29957270' },
+    { key: 'contact_address', value: '19/564 DDA Flats, Vinaya Bhawan, Madangir, New Delhi 110062' },
+    { key: 'order_notification_email', value: '' },
+    { key: 'volunteer_notification_email', value: '' },
   ];
   for (const d of defaults) {
     await db.execute(sql`INSERT INTO site_settings (key, value) VALUES (${d.key}, ${d.value}) ON CONFLICT (key) DO NOTHING`);

@@ -1,0 +1,141 @@
+Update the admin panel and backend system with the following enhancements:
+
+🔹 1. Full CRUD Functionality
+Implement full CRUD (Create, Read, Update, Delete) for:
+Events
+Products
+Team Members
+Add an “Edit” button for each item
+On clicking Edit:
+Open a pre-filled form
+On save:
+Update existing record using unique ID (NO duplicates)
+Reflect changes instantly on frontend
+🔹 2. Events – Multiple Image Upload + Google Drive Storage
+Replace single “Photo” field with multiple image upload (file input)
+
+Store images in:
+
+NGO Website Uploads/Events/EventName_Date/
+Save image URLs as array
+
+Convert Google Drive links to:
+
+https://drive.google.com/uc?export=view&id=FILE_ID
+Frontend:
+Grid or carousel
+Lazy loading
+Show 6–8 images initially
+🔹 3. Products Section (Handmade Items)
+Fields:
+Name
+Description
+Price
+Images
+
+Store images in:
+
+NGO Website Uploads/Products/ProductName/
+Support:
+Multiple images
+Edit/replace images
+🔹 4. Team Members Section (FULL FEATURE)
+Fields:
+Name
+Role
+Bio
+Profile Image
+
+Store images in:
+
+NGO Website Uploads/Team/MemberName/
+Features:
+Add / Edit / Delete
+Replace image
+Display in card layout
+🔹 5. 🔥 ADMIN-CONTROLLED EMAIL NOTIFICATION SYSTEM (VERY IMPORTANT)
+Create a new section in Admin Panel:
+
+👉 “Notification Settings”
+
+🟢 A. Order Notification Email (FOR CHECKOUT ORDERS)
+Add editable field:
+👉 Order Notification Email
+Admin can:
+Enter/update ANY email (Gmail or others)
+Change it anytime
+Behavior:
+When a user places an order (checkout via card):
+System must:
+Fetch email from admin settings
+Send full order details to THAT email
+🔴 Important:
+Email must NOT be hardcoded
+Must always use latest updated email from admin panel
+🟢 B. Volunteer Notification Email (FOR FORM SUBMISSIONS)
+Add editable field:
+👉 Volunteer Notification Email
+Admin can:
+Enter/update email anytime
+Behavior:
+When a volunteer form is submitted:
+System must:
+Fetch email from admin settings
+Send submission details to THAT email
+🔴 Important:
+Must dynamically use updated admin email
+No hardcoding
+⚙️ Technical Requirements:
+Store emails in database (or config table)
+Backend should dynamically read these values before sending emails
+Ensure reliable email sending (SMTP or service-based)
+🔹 6. Google Drive Integration (CONFIGURABLE)
+Prepare integration using Google Drive API
+DO NOT hardcode credentials
+Requirements:
+Use environment variables for:
+Service account / credentials
+
+Allow setting parent folder:
+
+NGO Website Uploads
+Behavior:
+If credentials NOT provided:
+System should NOT break
+Allow fallback (manual image input)
+If credentials added later:
+Enable:
+Folder creation
+Image upload
+Structured storage
+🔹 7. Folder Structure Rules
+NGO Website Uploads/
+   ├── Events/
+   │     ├── EventName_Date/
+   │
+   ├── Products/
+   │     ├── ProductName/
+   │
+   ├── Team/
+         ├── MemberName/
+Auto-create folders
+Avoid duplicates
+Keep structure clean
+🔹 8. General Requirements
+Clean UI
+Proper REST API:
+PUT/PATCH for updates
+No duplicate records
+Scalable architecture
+Modular code
+💎 FINAL OUTCOME
+
+After this:
+
+Admin can EDIT everything ✅
+Multiple images per event ✅
+Organized Drive folders ✅
+Products & team fully manageable ✅
+🔥 Admin controls email notifications dynamically ✅
+No hardcoding issues ✅
+Fully client-ready system ✅

@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, ordersTable, insertOrderSchema } from "@workspace/db";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
+import { sendOrderNotification } from "../email.js";
 
 const router: IRouter = Router();
 
@@ -23,9 +24,42 @@ router.post("/", async (req, res) => {
     }
     const [order] = await db.insert(ordersTable).values({ ...parsed.data, status: "pending" }).returning();
     res.status(201).json(order);
+
+    sendOrderNotification({ ...order, totalAmount: String(order.totalAmount) }).catch(e =>
+      req.log.warn({ err: e }, "Order email notification failed (non-fatal)")
+    );
   } catch (err) {
     req.log.error(err);
     res.status(500).json({ error: "Failed to create order" });
+  }
+});
+
+router.patch("/:id", async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const { status } = req.body as { status: string };
+    const validStatuses = ["pending", "confirmed", "processing", "completed", "cancelled"];
+    if (!validStatuses.includes(status)) {
+      res.status(400).json({ error: "Invalid status" });
+      return;
+    }
+    const [updated] = await db.update(ordersTable).set({ status }).where(eq(ordersTable.id, id)).returning();
+    if (!updated) { res.status(404).json({ error: "Order not found" }); return; }
+    res.json(updated);
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "Failed to update order" });
+  }
+});
+
+router.delete("/:id", async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    await db.delete(ordersTable).where(eq(ordersTable.id, id));
+    res.json({ success: true });
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "Failed to delete order" });
   }
 });
 
