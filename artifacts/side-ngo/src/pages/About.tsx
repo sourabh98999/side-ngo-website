@@ -11,36 +11,48 @@ const programs = [
     desc: 'Providing Remedial Classes and comprehensive Child & Parents Counseling to ensure strong educational foundations.',
     icon: BookOpen,
     color: 'bg-pink-100 text-pink-600',
+    borderColor: '#f472b6',
+    glow: 'rgba(244,114,182,0.55)',
   },
   {
     title: 'Skill Development',
     desc: 'Empowering youth and women through Computer Training, Cutting & Tailoring, Beauty Culture, and Mehndi Designing.',
     icon: Laptop,
     color: 'bg-purple-100 text-purple-600',
+    borderColor: '#a78bfa',
+    glow: 'rgba(167,139,250,0.55)',
   },
   {
     title: 'Micro Finance',
     desc: 'Fostering financial independence via Self Help Groups (SHG), SHG federations, Income Generation, and Entrepreneurship Support.',
     icon: DollarSign,
     color: 'bg-emerald-100 text-emerald-600',
+    borderColor: '#34d399',
+    glow: 'rgba(52,211,153,0.55)',
   },
   {
     title: 'Child & Youth Development',
     desc: 'NCP programs, Latent Development and Personality Training to nurture the potential of young minds.',
     icon: Baby,
     color: 'bg-orange-100 text-orange-600',
+    borderColor: '#fb923c',
+    glow: 'rgba(251,146,60,0.55)',
   },
   {
     title: 'Women Empowerment',
     desc: 'Organizing Day Celebrations, Legal Awareness camps, Mohalla Sabhas, and Exposure Visits to elevate women\'s status.',
     icon: ShieldCheck,
     color: 'bg-rose-100 text-rose-600',
+    borderColor: '#fb7185',
+    glow: 'rgba(251,113,133,0.55)',
   },
   {
     title: 'Community Work',
     desc: 'Grassroots community engagement and social development initiatives across New Delhi.',
     icon: HandHeart,
     color: 'bg-teal-100 text-teal-600',
+    borderColor: '#2dd4bf',
+    glow: 'rgba(45,212,191,0.55)',
   },
 ];
 
@@ -112,7 +124,19 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.07 }}
-                className="bg-background border border-border p-8 rounded-2xl hover:shadow-md transition-all duration-300 flex gap-5 items-start"
+                className="bg-background p-8 rounded-2xl transition-all duration-300 flex gap-5 items-start"
+                style={{
+                  border: `1.5px solid ${prog.borderColor}`,
+                  boxShadow: `0 0 10px ${prog.glow}, 0 0 24px ${prog.glow}, inset 0 0 8px ${prog.glow.replace('0.55', '0.10')}`,
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow =
+                    `0 0 16px ${prog.glow}, 0 0 40px ${prog.glow}, 0 0 60px ${prog.glow.replace('0.55','0.30')}, inset 0 0 12px ${prog.glow.replace('0.55','0.15')}`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow =
+                    `0 0 10px ${prog.glow}, 0 0 24px ${prog.glow}, inset 0 0 8px ${prog.glow.replace('0.55', '0.10')}`;
+                }}
               >
                 <div className={`w-12 h-12 rounded-xl ${prog.color} flex items-center justify-center shrink-0 mt-0.5`}>
                   <prog.icon className="w-6 h-6" />
