@@ -1,0 +1,20 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "UBSrkRB5sOjcnl17rZOEo"
+uri = "file://attached_assets/stock_images/indian-village_1.jpg"
+type = "image"
+title = "Option 1 (currently used)"
+
+[[outputs]]
+id = "njMO-QHJ_8F1JI1ahrfGT"
+uri = "file://attached_assets/stock_images/indian-village_2.jpg"
+type = "image"
+title = "Option 2"
+
+[[outputs]]
+id = "tLAWTPxTCsJM18fv1If5k"
+uri = "file://attached_assets/stock_images/indian-village_3.jpg"
+type = "image"
+title = "Option 3"
