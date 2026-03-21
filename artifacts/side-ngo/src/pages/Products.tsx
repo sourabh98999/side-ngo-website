@@ -25,13 +25,12 @@ export default function Products() {
           <img src={`${import.meta.env.BASE_URL}images/hero-products.png`} className="w-full h-full object-cover" alt="Products" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <h1 className="text-5xl font-display font-bold text-foreground mb-6">Handmade Products</h1>
+          <h1 className="text-5xl font-display font-bold mb-6 text-[#e25a87]">Handmade Products</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Support our cause by purchasing beautiful handmade items crafted by the women in our skill development programs.
           </p>
         </div>
       </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row gap-8">
         {/* Categories Sidebar */}
         <div className="w-full md:w-64 shrink-0">
