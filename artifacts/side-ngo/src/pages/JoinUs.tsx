@@ -3,7 +3,7 @@ import { Layout } from '@/components/Layout';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { CheckCircle2, HeartHandshake, Loader2, Mail, Phone, MapPin } from 'lucide-react';
+import { CheckCircle2, HeartHandshake, Loader2, Mail, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const volunteerSchema = z.object({
@@ -53,15 +53,6 @@ export default function JoinUs() {
             </div>
 
             <div className="space-y-6">
-              <div className="flex gap-4">
-                <div className="w-12 h-12 rounded-full bg-secondary/20 text-secondary flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-foreground">Address</h4>
-                  <p className="text-muted-foreground text-sm mt-1">New Delhi, India<br/>(Full address details)</p>
-                </div>
-              </div>
               <div className="flex gap-4">
                 <div className="w-12 h-12 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
