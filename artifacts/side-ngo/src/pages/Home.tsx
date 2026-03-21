@@ -13,7 +13,7 @@ import { format } from 'date-fns';
 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=1920&q=85&auto=format&fit=crop';
 const WOMEN_IMAGE = '/images/rural-women-children.jpg';
-const CHILDREN_IMAGE = '/images/indian-kids-studying.jpg';
+const CHILDREN_IMAGE = 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80&auto=format&fit=crop';
 const SKILL_IMAGE = 'https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?w=900&q=80&auto=format&fit=crop';
 
 export default function Home() {
