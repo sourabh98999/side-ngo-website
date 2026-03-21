@@ -78,11 +78,12 @@ export default function Home() {
     <Layout>
       {/* ── Hero Section ── */}
       <section className="relative min-h-[92vh] flex items-center justify-center pt-20 pb-32 overflow-hidden">
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 bg-slate-800">
           <img
             src={HERO_IMAGE}
-            alt="Indian women empowerment"
+            alt=""
             className="w-full h-full object-cover object-center"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/60 to-foreground/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
@@ -147,12 +148,13 @@ export default function Home() {
       {/* ── Emotional Photo + About Strip ── */}
       <section className="py-0 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px]">
-          <div className="relative overflow-hidden">
+          <div className="relative overflow-hidden bg-slate-300">
             <img
               src={WOMEN_IMAGE}
               alt="Happy rural Indian women and children"
               className="w-full h-full object-cover"
               style={{ minHeight: 320 }}
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-background/20" />
           </div>
@@ -216,11 +218,12 @@ export default function Home() {
         </div>
       </section>
       {/* ── Children Photo Strip ── */}
-      <section className="relative h-80 overflow-hidden">
+      <section className="relative h-80 overflow-hidden bg-slate-700">
         <img
           src={CHILDREN_IMAGE}
           alt="Children receiving education and support"
           className="w-full h-full object-cover object-center"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/30 to-transparent flex items-end">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
@@ -384,11 +387,12 @@ export default function Home() {
       </section>
       {/* ── Join Us CTA ── */}
       <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-slate-800">
           <img
             src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1920&q=80&auto=format&fit=crop"
             alt="Community volunteers working together"
             className="w-full h-full object-cover object-center"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/75 to-foreground/50" />
         </div>
