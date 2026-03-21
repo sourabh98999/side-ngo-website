@@ -17,7 +17,8 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const parsed = insertOrderSchema.safeParse(req.body);
+    const body = { ...req.body, totalAmount: String(req.body.totalAmount ?? "") };
+    const parsed = insertOrderSchema.safeParse(body);
     if (!parsed.success) {
       res.status(400).json({ error: "Invalid order data", details: parsed.error });
       return;
