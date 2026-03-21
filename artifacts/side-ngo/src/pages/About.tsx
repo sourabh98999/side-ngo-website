@@ -8,7 +8,7 @@ export default function About() {
       {/* Header */}
       <div className="bg-secondary/10 py-20 border-b border-border">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-5xl font-display font-bold text-foreground mb-6">About SIDE</h1>
+          <h1 className="text-5xl font-display font-bold mb-6 text-[#e25a87]">About SIDE</h1>
           <p className="text-xl text-muted-foreground text-balance">
             Society for Integrated Development Through Empowerment
           </p>
