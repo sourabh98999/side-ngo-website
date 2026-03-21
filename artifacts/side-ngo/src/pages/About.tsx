@@ -69,7 +69,6 @@ export default function About() {
           </p>
         </div>
       </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* History */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
@@ -151,12 +150,11 @@ export default function About() {
           </div>
         </div>
       </div>
-
       {/* ── Our Values ── */}
       <section className="py-24 bg-secondary/5 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-6">
-            <span className="text-primary font-semibold uppercase tracking-wider text-sm">What We Stand For</span>
+            <span className="text-primary font-semibold uppercase tracking-wider text-[16px]">What We Stand For</span>
             <h2 className="text-4xl font-display font-bold mt-3 mb-4">Our Values</h2>
             <p className="text-muted-foreground leading-relaxed">
               We believe in values which serve as foundation stones for all the activities carried out inside our
