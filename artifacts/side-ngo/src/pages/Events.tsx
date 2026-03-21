@@ -40,32 +40,52 @@ export default function Events() {
                 className="bg-card rounded-3xl border border-border shadow-lg overflow-hidden flex flex-col"
               >
                 {/* Media Section */}
-                <div className="w-full aspect-video bg-muted relative">
-                  {event.youtubeUrl && getYoutubeId(event.youtubeUrl) ? (
-                    <iframe
-                      className="w-full h-full"
-                      src={`https://www.youtube.com/embed/${getYoutubeId(event.youtubeUrl)}`}
-                      title={event.name}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
-                  ) : event.driveImageUrl ? (
-                    <img 
-                      src={event.driveImageUrl} 
-                      alt={event.name} 
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                      <ImageIcon className="w-12 h-12 opacity-20" />
+                {(() => {
+                  const images = event.driveImageUrl
+                    ? event.driveImageUrl.split(',').map((u: string) => u.trim()).filter(Boolean)
+                    : [];
+                  const ytId = event.youtubeUrl ? getYoutubeId(event.youtubeUrl) : null;
+                  return (
+                    <div className="relative">
+                      {/* Primary media */}
+                      <div className="w-full aspect-video bg-muted relative">
+                        {ytId ? (
+                          <iframe
+                            className="w-full h-full"
+                            src={`https://www.youtube.com/embed/${ytId}`}
+                            title={event.name}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        ) : images.length > 0 ? (
+                          <img src={images[0]} alt={event.name} className="w-full h-full object-cover" onError={e => (e.currentTarget.style.display = 'none')} />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                            <ImageIcon className="w-12 h-12 opacity-20" />
+                          </div>
+                        )}
+                        <div className="absolute top-4 left-4 bg-white shadow-md px-4 py-2 rounded-xl text-center">
+                          <div className="text-xs text-muted-foreground uppercase font-bold">{format(new Date(event.date), 'MMM')}</div>
+                          <div className="text-2xl font-bold text-primary leading-none">{format(new Date(event.date), 'dd')}</div>
+                        </div>
+                      </div>
+                      {/* Additional images grid */}
+                      {images.length > 1 && (
+                        <div className={`grid gap-1 p-1 bg-muted/20 ${images.length === 2 ? 'grid-cols-2' : images.length === 3 ? 'grid-cols-3' : 'grid-cols-4'}`}>
+                          {images.slice(1).map((url: string, i: number) => (
+                            <img
+                              key={i}
+                              src={url}
+                              alt={`${event.name} photo ${i + 2}`}
+                              className="w-full h-20 object-cover rounded"
+                              onError={e => (e.currentTarget.style.display = 'none')}
+                            />
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  )}
-                  
-                  <div className="absolute top-4 left-4 bg-white shadow-md px-4 py-2 rounded-xl text-center">
-                    <div className="text-xs text-muted-foreground uppercase font-bold">{format(new Date(event.date), 'MMM')}</div>
-                    <div className="text-2xl font-bold text-primary leading-none">{format(new Date(event.date), 'dd')}</div>
-                  </div>
-                </div>
+                  );
+                })()}
 
                 {/* Content Section */}
                 <div className="p-8 flex-1 flex flex-col">
