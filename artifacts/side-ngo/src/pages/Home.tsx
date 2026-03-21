@@ -199,7 +199,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className={`group p-8 rounded-3xl bg-background border-2 ${prog.accent} shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300`}
+                className={`group p-8 rounded-3xl bg-background border border-border shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300`}
               >
                 <div className={`w-14 h-14 rounded-2xl ${prog.color} flex items-center justify-center mb-6`}>
                   <prog.icon className="w-7 h-7" />
