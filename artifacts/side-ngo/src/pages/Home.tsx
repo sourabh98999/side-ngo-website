@@ -35,42 +35,48 @@ export default function Home() {
       desc: 'Remedial Classes and Child & Parents Counseling for underprivileged communities.',
       icon: BookOpen,
       color: 'bg-pink-100 text-pink-700',
-      accent: 'border-pink-200',
+      borderColor: '#f472b6',
+      glow: 'rgba(244,114,182,0.55)',
     },
     {
       title: 'Skill Development',
       desc: 'Computer Training, Cutting & Tailoring, Beauty Culture and Mehndi Designing.',
       icon: Laptop,
       color: 'bg-purple-100 text-purple-700',
-      accent: 'border-purple-200',
+      borderColor: '#a78bfa',
+      glow: 'rgba(167,139,250,0.55)',
     },
     {
       title: 'Micro Finance',
       desc: 'Self Help Groups, SHG Federations, Income Generation Activities and Entrepreneurship Support.',
       icon: DollarSign,
       color: 'bg-emerald-100 text-emerald-700',
-      accent: 'border-emerald-200',
+      borderColor: '#34d399',
+      glow: 'rgba(52,211,153,0.55)',
     },
     {
       title: 'Child & Youth Development',
       desc: 'NCP programs, Latent Development and Personality Training for young minds.',
       icon: Baby,
       color: 'bg-orange-100 text-orange-700',
-      accent: 'border-orange-200',
+      borderColor: '#fb923c',
+      glow: 'rgba(251,146,60,0.55)',
     },
     {
       title: 'Women Empowerment',
       desc: 'Day Celebrations, Legal Awareness, Mohalla Sabha and Exposure Visits for women.',
       icon: ShieldCheck,
       color: 'bg-rose-100 text-rose-700',
-      accent: 'border-rose-200',
+      borderColor: '#fb7185',
+      glow: 'rgba(251,113,133,0.55)',
     },
     {
       title: 'Community Work',
       desc: 'Grassroots community engagement and social development initiatives across New Delhi.',
       icon: HandHeart,
       color: 'bg-teal-100 text-teal-700',
-      accent: 'border-teal-200',
+      borderColor: '#2dd4bf',
+      glow: 'rgba(45,212,191,0.55)',
     },
   ];
 
@@ -199,7 +205,19 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                className={`group p-8 rounded-3xl bg-background border border-border shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300`}
+                className="group p-8 rounded-3xl bg-background hover:-translate-y-2 transition-all duration-300"
+                style={{
+                  border: `1.5px solid ${prog.borderColor}`,
+                  boxShadow: `0 0 10px ${prog.glow}, 0 0 24px ${prog.glow}, inset 0 0 8px ${prog.glow.replace('0.55', '0.10')}`,
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow =
+                    `0 0 16px ${prog.glow}, 0 0 40px ${prog.glow}, 0 0 60px ${prog.glow.replace('0.55','0.30')}, inset 0 0 12px ${prog.glow.replace('0.55','0.15')}`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow =
+                    `0 0 10px ${prog.glow}, 0 0 24px ${prog.glow}, inset 0 0 8px ${prog.glow.replace('0.55', '0.10')}`;
+                }}
               >
                 <div className={`w-14 h-14 rounded-2xl ${prog.color} flex items-center justify-center mb-6`}>
                   <prog.icon className="w-7 h-7" />
