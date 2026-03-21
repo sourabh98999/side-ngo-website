@@ -78,7 +78,7 @@ export default function Home() {
     <Layout>
       {/* ── Hero Section ── */}
       <section className="relative min-h-[92vh] flex items-center justify-center pt-20 pb-32 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-slate-800">
+        <div className="absolute inset-0 z-0 bg-gradient-to-br from-rose-900 via-purple-900 to-indigo-950">
           <img
             src={HERO_IMAGE}
             alt=""
