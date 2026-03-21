@@ -94,7 +94,7 @@ export default function About() {
             className="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-muted relative"
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/hero-about.png`}
+              src={`${import.meta.env.BASE_URL}images/hero-about.jpg`}
               alt="Community support"
               className="w-full h-full object-cover"
             />
