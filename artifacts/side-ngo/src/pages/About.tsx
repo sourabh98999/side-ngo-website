@@ -2,7 +2,8 @@ import React from 'react';
 import { Layout } from '@/components/Layout';
 import { motion } from 'framer-motion';
 import {
-  BookOpen, Laptop, DollarSign, Baby, ShieldCheck, HandHeart
+  BookOpen, Laptop, DollarSign, Baby, ShieldCheck, HandHeart,
+  Star, Award, Scale, Users, Heart
 } from 'lucide-react';
 
 const programs = [
@@ -150,6 +151,108 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      {/* ── Our Values ── */}
+      <section className="py-24 bg-secondary/5 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-6">
+            <span className="text-primary font-semibold uppercase tracking-wider text-sm">What We Stand For</span>
+            <h2 className="text-4xl font-display font-bold mt-3 mb-4">Our Values</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              We believe in values which serve as foundation stones for all the activities carried out inside our
+              organization to achieve our Vision and Mission.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            {[
+              {
+                icon: Star,
+                title: 'Commitment',
+                desc: 'Setting expectations right and delivering them to all our stakeholders.',
+                color: 'bg-pink-100 text-pink-600',
+                borderColor: '#f472b6',
+                glow: 'rgba(244,114,182,0.50)',
+              },
+              {
+                icon: Award,
+                title: 'Competence',
+                desc: 'Enhancing capacity and building skills of the SIDE personnel time to time.',
+                color: 'bg-purple-100 text-purple-600',
+                borderColor: '#a78bfa',
+                glow: 'rgba(167,139,250,0.50)',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Integrity',
+                desc: 'Truthful, responsible and trustworthy projects and code of ethics.',
+                color: 'bg-emerald-100 text-emerald-600',
+                borderColor: '#34d399',
+                glow: 'rgba(52,211,153,0.50)',
+              },
+              {
+                icon: Heart,
+                title: 'Respect',
+                desc: 'No discrimination on the basis of Gender, Caste, Class etc. and accepting people as they are.',
+                color: 'bg-orange-100 text-orange-600',
+                borderColor: '#fb923c',
+                glow: 'rgba(251,146,60,0.50)',
+              },
+              {
+                icon: HandHeart,
+                title: 'Service',
+                desc: 'Acknowledging that serving others is more important than self interest. Inherent desire to improve the lives of people who are less fortunate.',
+                color: 'bg-rose-100 text-rose-600',
+                borderColor: '#fb7185',
+                glow: 'rgba(251,113,133,0.50)',
+              },
+              {
+                icon: Scale,
+                title: 'Social Justice',
+                desc: 'Advocacy for the poor and vulnerable sections of the society.',
+                color: 'bg-teal-100 text-teal-600',
+                borderColor: '#2dd4bf',
+                glow: 'rgba(45,212,191,0.50)',
+              },
+              {
+                icon: Users,
+                title: 'Human Relationships',
+                desc: 'Encouraging mutual participation, upholding confidentiality and enhancing social functioning.',
+                color: 'bg-indigo-100 text-indigo-600',
+                borderColor: '#818cf8',
+                glow: 'rgba(129,140,248,0.50)',
+              },
+            ].map((val, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.07 }}
+                className="bg-background rounded-2xl p-7 transition-all duration-300"
+                style={{
+                  border: `1.5px solid ${val.borderColor}`,
+                  boxShadow: `0 0 10px ${val.glow}, 0 0 24px ${val.glow}, inset 0 0 8px ${val.glow.replace('0.50','0.08')}`,
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow =
+                    `0 0 16px ${val.glow}, 0 0 40px ${val.glow}, 0 0 60px ${val.glow.replace('0.50','0.28')}, inset 0 0 12px ${val.glow.replace('0.50','0.14')}`;
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLDivElement).style.boxShadow =
+                    `0 0 10px ${val.glow}, 0 0 24px ${val.glow}, inset 0 0 8px ${val.glow.replace('0.50','0.08')}`;
+                }}
+              >
+                <div className={`w-12 h-12 rounded-xl ${val.color} flex items-center justify-center mb-5`}>
+                  <val.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold mb-2 text-foreground">{val.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{val.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }
