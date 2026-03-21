@@ -16,13 +16,12 @@ export default function Team() {
     <Layout>
       <div className="bg-primary/5 py-16 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-display font-bold text-foreground mb-6">Our Team</h1>
+          <h1 className="text-5xl font-display font-bold mb-6 text-[#e25a87]">Our Team</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Meet the dedicated individuals who make our mission possible.
           </p>
         </div>
       </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Tabs */}
         <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-16">
