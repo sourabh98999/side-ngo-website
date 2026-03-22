@@ -88,7 +88,7 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const parsed = insertProductSchema.safeParse(req.body);
+    const parsed = insertProductSchema.safeParse({ ...req.body, price: String(req.body.price ?? "") });
     if (!parsed.success) {
       res.status(400).json({ error: "Invalid product data", details: parsed.error });
       return;
@@ -114,7 +114,7 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
-    const parsed = insertProductSchema.safeParse(req.body);
+    const parsed = insertProductSchema.safeParse({ ...req.body, price: String(req.body.price ?? "") });
     if (!parsed.success) {
       res.status(400).json({ error: "Invalid product data", details: parsed.error });
       return;
