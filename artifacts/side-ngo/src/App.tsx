@@ -1,4 +1,5 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CartProvider } from "./contexts/CartContext";
 
@@ -40,28 +41,38 @@ function NotFound() {
   );
 }
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location]);
+  return null;
+}
+
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/about" component={About} />
-      <Route path="/team" component={Team} />
-      <Route path="/events" component={Events} />
-      <Route path="/products" component={Products} />
-      <Route path="/join" component={JoinUs} />
-      <Route path="/checkout" component={Checkout} />
-      
-      {/* Admin Routes */}
-      <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin" component={AdminDashboard} />
-      <Route path="/admin/events" component={AdminEvents} />
-      <Route path="/admin/team" component={AdminTeam} />
-      <Route path="/admin/products" component={AdminProducts} />
-      <Route path="/admin/orders" component={AdminOrders} />
-      <Route path="/admin/settings" component={AdminSettings} />
-      
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/about" component={About} />
+        <Route path="/team" component={Team} />
+        <Route path="/events" component={Events} />
+        <Route path="/products" component={Products} />
+        <Route path="/join" component={JoinUs} />
+        <Route path="/checkout" component={Checkout} />
+
+        <Route path="/admin/login" component={AdminLogin} />
+        <Route path="/admin" component={AdminDashboard} />
+        <Route path="/admin/events" component={AdminEvents} />
+        <Route path="/admin/team" component={AdminTeam} />
+        <Route path="/admin/products" component={AdminProducts} />
+        <Route path="/admin/orders" component={AdminOrders} />
+        <Route path="/admin/settings" component={AdminSettings} />
+
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
