@@ -3,7 +3,7 @@ import { Router, type IRouter } from "express";
 const router: IRouter = Router();
 
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "admin";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "side@admin2024";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Side@admin2024";
 
 router.post("/login", (req, res) => {
   const { username, password } = req.body;
