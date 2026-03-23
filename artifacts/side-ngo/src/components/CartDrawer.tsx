@@ -1,12 +1,21 @@
 import React from 'react';
 import { useCart } from '@/contexts/CartContext';
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react';
-import { Link, useLocation } from 'wouter';
+import { useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function CartDrawer() {
   const { items, isCartOpen, setIsCartOpen, removeItem, updateQuantity, totalPrice } = useCart();
   const [, setLocation] = useLocation();
+
+  const originalTotal = items.reduce((sum, item) => {
+    const disc = Number(item.product.discount);
+    const price = Number(item.product.price);
+    const mrp = disc > 0 ? Math.round(price / (1 - disc / 100)) : price;
+    return sum + mrp * item.quantity;
+  }, 0);
+  const savings = originalTotal - totalPrice;
+  const hasAnyDiscount = items.some(i => Number(i.product.discount) > 0);
 
   if (!isCartOpen) return null;
 
@@ -14,14 +23,14 @@ export function CartDrawer() {
     <AnimatePresence>
       {isCartOpen && (
         <>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsCartOpen(false)}
             className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50"
           />
-          <motion.div 
+          <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -33,7 +42,7 @@ export function CartDrawer() {
                 <ShoppingBag className="w-6 h-6 text-primary" />
                 Your Cart
               </h2>
-              <button 
+              <button
                 onClick={() => setIsCartOpen(false)}
                 className="p-2 hover:bg-muted rounded-full transition-colors"
               >
@@ -47,7 +56,7 @@ export function CartDrawer() {
                   <ShoppingBag className="w-16 h-16 mb-4 opacity-20" />
                   <p className="text-lg font-medium">Your cart is empty</p>
                   <p className="text-sm mt-2">Explore our handmade products to support our cause.</p>
-                  <button 
+                  <button
                     onClick={() => {
                       setIsCartOpen(false);
                       setLocation('/products');
@@ -62,7 +71,7 @@ export function CartDrawer() {
                   <div key={item.product.id} className="flex gap-4 border-b border-border/50 pb-6 last:border-0">
                     <div className="w-20 h-20 rounded-xl bg-muted overflow-hidden flex-shrink-0">
                       {item.product.imageUrl ? (
-                        <img src={item.product.imageUrl} alt={item.product.name} className="w-full h-full object-cover" />
+                        <img src={item.product.imageUrl.split(',')[0].trim()} alt={item.product.name} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-secondary/30 text-secondary">
                           <ShoppingBag className="w-8 h-8" />
@@ -81,27 +90,29 @@ export function CartDrawer() {
                           ₹{Number(item.product.price).toLocaleString('en-IN')}
                         </span>
                         {Number(item.product.discount) > 0 && (
-                          <span className="text-xs bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded">{item.product.discount}% OFF</span>
+                          <span className="text-xs bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded">
+                            {item.product.discount}% OFF
+                          </span>
                         )}
                       </div>
-                      
+
                       <div className="flex items-center gap-4 mt-3">
                         <div className="flex items-center gap-3 bg-muted rounded-lg px-2 py-1">
-                          <button 
+                          <button
                             onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                             className="p-1 hover:text-primary transition-colors"
                           >
                             <Minus className="w-4 h-4" />
                           </button>
                           <span className="w-4 text-center font-medium">{item.quantity}</span>
-                          <button 
+                          <button
                             onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                             className="p-1 hover:text-primary transition-colors"
                           >
                             <Plus className="w-4 h-4" />
                           </button>
                         </div>
-                        <button 
+                        <button
                           onClick={() => removeItem(item.product.id)}
                           className="text-sm text-muted-foreground hover:text-destructive underline decoration-transparent hover:decoration-destructive transition-all"
                         >
@@ -114,16 +125,7 @@ export function CartDrawer() {
               )}
             </div>
 
-            {items.length > 0 && (() => {
-              const originalTotal = items.reduce((sum, item) => {
-                const disc = Number(item.product.discount);
-                const price = Number(item.product.price);
-                const mrp = disc > 0 ? Math.round(price / (1 - disc / 100)) : price;
-                return sum + mrp * item.quantity;
-              }, 0);
-              const savings = originalTotal - totalPrice;
-              const hasAnyDiscount = items.some(i => Number(i.product.discount) > 0);
-              return (
+            {items.length > 0 && (
               <div className="p-6 border-t border-border bg-card">
                 <div className="space-y-2 mb-4">
                   {hasAnyDiscount && (
@@ -149,7 +151,7 @@ export function CartDrawer() {
                     </p>
                   )}
                 </div>
-                <button 
+                <button
                   onClick={() => {
                     setIsCartOpen(false);
                     setLocation('/checkout');
@@ -162,8 +164,7 @@ export function CartDrawer() {
                   No payment required now. We will contact you to confirm.
                 </p>
               </div>
-              );
-            })()}
+            )}
           </motion.div>
         </>
       )}

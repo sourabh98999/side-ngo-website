@@ -53,6 +53,7 @@ router.put("/categories/:id", async (req, res) => {
 router.delete("/categories/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
+    await db.update(productsTable).set({ categoryId: null }).where(eq(productsTable.categoryId, id));
     await db.delete(productCategoriesTable).where(eq(productCategoriesTable.id, id));
     res.status(204).send();
   } catch (err) {
