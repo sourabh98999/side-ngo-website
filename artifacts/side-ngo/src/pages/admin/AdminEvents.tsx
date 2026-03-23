@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { AdminLayout } from '@/components/AdminLayout';
 import { useEvents, useCreateEvent, useUpdateEvent, useDeleteEvent } from '@/hooks/use-events';
-import { Plus, Trash2, Calendar as CalendarIcon, Pencil, X, ImagePlus } from 'lucide-react';
+import { Plus, Trash2, Calendar as CalendarIcon, Pencil, X } from 'lucide-react';
 import { format } from 'date-fns';
+import DriveImageUpload from '@/components/DriveImageUpload';
 
 function convertDriveUrl(url: string): string {
   const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
@@ -112,26 +113,14 @@ export default function AdminEvents() {
               <input type="url" className="w-full border rounded-md p-2" placeholder="https://youtube.com/..." value={formData.youtubeUrl} onChange={e => setFormData({ ...formData, youtubeUrl: e.target.value })} />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1 flex items-center gap-1">
-                <ImagePlus className="w-4 h-4" /> Photos (comma-separated URLs or Google Drive links)
-              </label>
-              <input
-                className="w-full border rounded-md p-2"
-                placeholder="https://drive.google.com/file/d/..., https://..."
+              <DriveImageUpload
+                label="Event Photos"
                 value={rawImages}
-                onChange={e => setRawImages(e.target.value)}
+                onChange={setRawImages}
+                folderPath={["Events", `${formData.name || "Event"}_${formData.date || "NoDate"}`]}
+                multiple
+                placeholder="https://drive.google.com/... or any image URL (comma-separated)"
               />
-              <p className="text-xs text-gray-400 mt-1">Google Drive links are auto-converted. Separate multiple with commas.</p>
-              {rawImages && (
-                <div className="flex gap-2 mt-2 flex-wrap">
-                  {rawImages.split(',').map((url, i) => {
-                    const converted = convertDriveUrl(url.trim());
-                    return converted ? (
-                      <img key={i} src={converted} className="h-14 w-14 object-cover rounded border" onError={e => (e.currentTarget.style.display = 'none')} />
-                    ) : null;
-                  })}
-                </div>
-              )}
             </div>
             <div className="col-span-2 flex justify-end gap-2 mt-2">
               <button type="button" onClick={closeForm} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md">Cancel</button>

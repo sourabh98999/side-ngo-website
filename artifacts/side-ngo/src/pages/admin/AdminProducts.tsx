@@ -6,6 +6,7 @@ import {
   useCreateCategory, useUpdateCategory, useDeleteCategory,
 } from '@/hooks/use-products';
 import { Plus, Trash2, FolderPlus, Pencil, X, Tag, ChevronDown, ChevronUp } from 'lucide-react';
+import DriveImageUpload from '@/components/DriveImageUpload';
 
 const EMPTY_PROD = { name: '', price: 0, description: '', imageUrl: '', categoryId: undefined as number | undefined, inStock: true };
 const EMPTY_CAT = { name: '', description: '' };
@@ -274,16 +275,13 @@ export default function AdminProducts() {
               </label>
             </div>
             <div className="col-span-2">
-              <label className="block text-sm font-medium mb-1">Image URL</label>
-              <input
-                className="w-full border rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
-                placeholder="https://..."
+              <DriveImageUpload
+                label="Product Image"
                 value={prodData.imageUrl}
-                onChange={e => setProdData({ ...prodData, imageUrl: e.target.value })}
+                onChange={url => setProdData({ ...prodData, imageUrl: url })}
+                folderPath={["Products", prodData.name || "Product"]}
+                placeholder="https://drive.google.com/... or any image URL"
               />
-              {prodData.imageUrl && (
-                <img src={prodData.imageUrl} className="mt-2 h-16 w-16 object-cover rounded border" onError={e => (e.currentTarget.style.display = 'none')} />
-              )}
             </div>
             <div className="col-span-2">
               <label className="block text-sm font-medium mb-1">Description *</label>

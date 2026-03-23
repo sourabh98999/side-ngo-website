@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AdminLayout } from '@/components/AdminLayout';
 import { useTeamMembers, useCreateTeamMember, useUpdateTeamMember, useDeleteTeamMember } from '@/hooks/use-team';
 import { Plus, Trash2, Pencil, X } from 'lucide-react';
+import DriveImageUpload from '@/components/DriveImageUpload';
 
 const CATEGORIES = ['Board Members', 'Management Team', 'Project Team'];
 const EMPTY_FORM = { name: '', role: '', category: 'Board Members', photoUrl: '', bio: '', order: 0 };
@@ -88,11 +89,13 @@ export default function AdminTeam() {
               <input type="number" className="w-full border rounded-md p-2" value={formData.order} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
             <div className="col-span-2">
-              <label className="block text-sm font-medium mb-1">Profile Photo URL</label>
-              <input className="w-full border rounded-md p-2" placeholder="https://..." value={formData.photoUrl} onChange={e => setFormData({ ...formData, photoUrl: e.target.value })} />
-              {formData.photoUrl && (
-                <img src={formData.photoUrl} className="mt-2 h-14 w-14 object-cover rounded-full border" onError={e => (e.currentTarget.style.display = 'none')} />
-              )}
+              <DriveImageUpload
+                label="Profile Photo"
+                value={formData.photoUrl}
+                onChange={url => setFormData({ ...formData, photoUrl: url })}
+                folderPath={["Team", formData.name || "Member"]}
+                placeholder="https://drive.google.com/... or any image URL"
+              />
             </div>
             <div className="col-span-2">
               <label className="block text-sm font-medium mb-1">Short Bio</label>
