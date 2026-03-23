@@ -282,7 +282,7 @@ export default function Home() {
                   <div className="h-48 bg-muted relative overflow-hidden">
                     {event.driveImageUrl ? (
                       <img
-                        src={event.driveImageUrl}
+                        src={event.driveImageUrl.split(',')[0].trim()}
                         alt={event.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -357,7 +357,7 @@ export default function Home() {
                   <div className="h-52 bg-muted relative overflow-hidden">
                     {product.imageUrl ? (
                       <img
-                        src={product.imageUrl}
+                        src={product.imageUrl.split(',')[0].trim()}
                         alt={product.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
