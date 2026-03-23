@@ -71,7 +71,15 @@ export function CartDrawer() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold text-foreground">{item.product.name}</h3>
-                      <p className="text-primary font-medium mt-1">₹{item.product.price}</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-xs text-muted-foreground line-through">
+                          ₹{(Number(item.product.price) * 2).toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-primary font-bold">
+                          ₹{Number(item.product.price).toLocaleString('en-IN')}
+                        </span>
+                        <span className="text-xs bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded">50% OFF</span>
+                      </div>
                       
                       <div className="flex items-center gap-4 mt-3">
                         <div className="flex items-center gap-3 bg-muted rounded-lg px-2 py-1">
@@ -104,9 +112,23 @@ export function CartDrawer() {
 
             {items.length > 0 && (
               <div className="p-6 border-t border-border bg-card">
-                <div className="flex justify-between items-center mb-6 text-lg font-semibold">
-                  <span>Total Estimated</span>
-                  <span className="text-2xl text-primary font-display">₹{totalPrice}</span>
+                <div className="space-y-2 mb-4">
+                  <div className="flex justify-between items-center text-sm text-muted-foreground">
+                    <span>Original Price</span>
+                    <span className="line-through">₹{(totalPrice * 2).toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm text-green-600 font-medium">
+                    <span>Discount (50% OFF)</span>
+                    <span>− ₹{totalPrice.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="h-px bg-border my-2" />
+                  <div className="flex justify-between items-center text-lg font-semibold">
+                    <span>Total Estimated</span>
+                    <span className="text-2xl text-primary font-display">₹{totalPrice.toLocaleString('en-IN')}</span>
+                  </div>
+                  <p className="text-xs text-green-600 font-medium text-right">
+                    You save ₹{totalPrice.toLocaleString('en-IN')} on this order 🎉
+                  </p>
                 </div>
                 <button 
                   onClick={() => {
