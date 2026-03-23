@@ -1,0 +1,108 @@
+Update the Cloudinary integration and folder structure logic with the following improvements:
+
+----------------------------------------
+1. TEAM FOLDER STRUCTURE (IMPORTANT FIX)
+----------------------------------------
+
+Current issue:
+- A separate folder is being created for each team member
+
+Required change:
+
+- Do NOT create folders using individual member names
+
+- Add a new field in admin panel:
+  "Team Category"
+
+  Example categories:
+  - Board Members
+  - Management Team
+  - Project Team
+
+- Upload team images into category-based folders:
+
+  team/{TeamCategory}/
+
+Examples:
+- team/Board Members/
+- team/Management Team/
+- team/Project Team/
+
+- All members in same category should be stored in SAME folder
+
+- Ensure folder names are sanitized (replace spaces with hyphens or underscores if needed)
+
+----------------------------------------
+2. EVENTS & PRODUCTS (KEEP SAME)
+----------------------------------------
+
+- Keep existing logic unchanged:
+
+Events:
+- events/EventName_Date/
+
+Products:
+- products/ProductName/
+
+----------------------------------------
+3. DELETE FUNCTIONALITY (VERY IMPORTANT)
+----------------------------------------
+
+Implement full delete sync between database and Cloudinary.
+
+Requirements:
+
+- When an item is deleted from admin panel:
+  - Delete associated image(s) from Cloudinary as well
+
+Apply to:
+- Events (multiple images)
+- Products
+- Team Members
+
+----------------------------------------
+4. HOW DELETE SHOULD WORK
+----------------------------------------
+
+- Store Cloudinary public_id along with image URL in database
+
+- On delete:
+  - Use Cloudinary API to delete image using public_id
+
+Example:
+cloudinary.uploader.destroy(public_id)
+
+- For multiple images (events):
+  - Loop through all public_ids and delete each
+
+----------------------------------------
+5. EDIT / REPLACE IMAGE (IMPORTANT)
+----------------------------------------
+
+- When updating/replacing an image:
+  - Delete old image from Cloudinary
+  - Upload new image
+  - Update database with new URL and public_id
+
+----------------------------------------
+6. FRONTEND CONSISTENCY
+----------------------------------------
+
+- Ensure deleted images are removed from UI immediately
+- No broken or orphan images
+
+----------------------------------------
+7. ERROR HANDLING
+----------------------------------------
+
+- If Cloudinary delete fails:
+  - Log error
+  - Do not break application
+  - Still remove from database (or handle safely)
+
+----------------------------------------
+GOAL:
+- Clean folder structure
+- No unnecessary folders
+- No unused images in Cloudinary
+- Full sync between admin actions and Cloudinary storage

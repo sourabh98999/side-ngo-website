@@ -11,8 +11,8 @@ export async function uploadToCloudinary(
   fileName: string,
   mimeType: string,
   folderPath: string[]
-): Promise<string> {
-  const folder = folderPath.join("/");
+): Promise<{ url: string; publicId: string }> {
+  const folder = folderPath.map(sanitizeSegment).join("/");
 
   const publicId = fileName
     .replace(/\.[^/.]+$/, "")
@@ -33,9 +33,45 @@ export async function uploadToCloudinary(
       (error, result) => {
         if (error) return reject(new Error(error.message));
         if (!result) return reject(new Error("No result from Cloudinary"));
-        resolve(result.secure_url);
+        resolve({ url: result.secure_url, publicId: result.public_id });
       }
     );
     uploadStream.end(fileBuffer);
   });
+}
+
+export function extractPublicId(url: string): string | null {
+  try {
+    if (!url || !url.includes("cloudinary.com")) return null;
+    const match = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[^.]+$/);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+export function extractPublicIds(commaSeparatedUrls: string): string[] {
+  return commaSeparatedUrls
+    .split(",")
+    .map(u => u.trim())
+    .filter(Boolean)
+    .map(extractPublicId)
+    .filter((id): id is string => id !== null);
+}
+
+export async function deleteCloudinaryImages(urls: string | string[]): Promise<void> {
+  const urlList = Array.isArray(urls) ? urls : urls.split(",").map(u => u.trim()).filter(Boolean);
+  const publicIds = urlList.map(extractPublicId).filter((id): id is string => id !== null);
+
+  for (const publicId of publicIds) {
+    try {
+      await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+    } catch (err) {
+      console.error(`[Cloudinary] Failed to delete ${publicId}:`, err);
+    }
+  }
+}
+
+function sanitizeSegment(segment: string): string {
+  return segment.trim().replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_-]/g, "");
 }

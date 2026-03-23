@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, productsTable, productCategoriesTable, insertProductSchema, insertProductCategorySchema } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import { deleteCloudinaryImages } from "../cloudinaryService.js";
 
 const router: IRouter = Router();
 
@@ -63,7 +64,7 @@ router.delete("/categories/:id", async (req, res) => {
 router.get("/", async (req, res) => {
   try {
     const categoryId = req.query.categoryId ? parseInt(req.query.categoryId as string) : undefined;
-    
+
     const result = await db
       .select({
         id: productsTable.id,
@@ -78,7 +79,7 @@ router.get("/", async (req, res) => {
       .from(productsTable)
       .leftJoin(productCategoriesTable, eq(productsTable.categoryId, productCategoriesTable.id))
       .where(categoryId ? eq(productsTable.categoryId, categoryId) : undefined);
-    
+
     res.json(result);
   } catch (err) {
     req.log.error(err);
@@ -119,6 +120,20 @@ router.put("/:id", async (req, res) => {
       res.status(400).json({ error: "Invalid product data", details: parsed.error });
       return;
     }
+
+    const [existing] = await db.select().from(productsTable).where(eq(productsTable.id, id));
+    if (!existing) {
+      res.status(404).json({ error: "Product not found" });
+      return;
+    }
+
+    const oldUrls = (existing.imageUrl || "").split(",").map(u => u.trim()).filter(Boolean);
+    const newUrls = (parsed.data.imageUrl || "").split(",").map(u => u.trim()).filter(Boolean);
+    const removedUrls = oldUrls.filter(u => !newUrls.includes(u));
+    if (removedUrls.length > 0) {
+      await deleteCloudinaryImages(removedUrls);
+    }
+
     await db.update(productsTable).set(parsed.data).where(eq(productsTable.id, id));
     const [full] = await db.select({
       id: productsTable.id,
@@ -144,6 +159,10 @@ router.put("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
+    const [existing] = await db.select().from(productsTable).where(eq(productsTable.id, id));
+    if (existing?.imageUrl) {
+      await deleteCloudinaryImages(existing.imageUrl);
+    }
     await db.delete(productsTable).where(eq(productsTable.id, id));
     res.status(204).send();
   } catch (err) {

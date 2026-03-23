@@ -27,7 +27,7 @@ router.post("/", upload.single("file"), async (req, res) => {
       return;
     }
 
-    const url = await uploadToCloudinary(
+    const { url } = await uploadToCloudinary(
       req.file.buffer,
       req.file.originalname,
       req.file.mimetype,

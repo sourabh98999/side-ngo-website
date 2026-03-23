@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, eventsTable, insertEventSchema } from "@workspace/db";
 import { desc, eq } from "drizzle-orm";
+import { deleteCloudinaryImages } from "../cloudinaryService.js";
 
 const router: IRouter = Router();
 
@@ -52,11 +53,21 @@ router.put("/:id", async (req, res) => {
       res.status(400).json({ error: "Invalid event data", details: parsed.error });
       return;
     }
-    const [event] = await db.update(eventsTable).set(parsed.data).where(eq(eventsTable.id, id)).returning();
-    if (!event) {
+
+    const [existing] = await db.select().from(eventsTable).where(eq(eventsTable.id, id));
+    if (!existing) {
       res.status(404).json({ error: "Event not found" });
       return;
     }
+
+    const oldUrls = (existing.driveImageUrl || "").split(",").map(u => u.trim()).filter(Boolean);
+    const newUrls = (parsed.data.driveImageUrl || "").split(",").map(u => u.trim()).filter(Boolean);
+    const removedUrls = oldUrls.filter(u => !newUrls.includes(u));
+    if (removedUrls.length > 0) {
+      await deleteCloudinaryImages(removedUrls);
+    }
+
+    const [event] = await db.update(eventsTable).set(parsed.data).where(eq(eventsTable.id, id)).returning();
     res.json(event);
   } catch (err) {
     req.log.error(err);
@@ -67,6 +78,10 @@ router.put("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
+    const [existing] = await db.select().from(eventsTable).where(eq(eventsTable.id, id));
+    if (existing?.driveImageUrl) {
+      await deleteCloudinaryImages(existing.driveImageUrl);
+    }
     await db.delete(eventsTable).where(eq(eventsTable.id, id));
     res.status(204).send();
   } catch (err) {
