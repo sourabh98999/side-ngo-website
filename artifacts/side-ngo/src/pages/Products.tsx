@@ -2,8 +2,70 @@ import React, { useState } from 'react';
 import { Layout } from '@/components/Layout';
 import { useProducts, useCategories } from '@/hooks/use-products';
 import { useCart } from '@/contexts/CartContext';
-import { ShoppingBag, Check } from 'lucide-react';
+import { ShoppingBag, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+function ProductImageGallery({ imageUrl, name }: { imageUrl: string | null; name: string }) {
+  const images = imageUrl
+    ? imageUrl.split(',').map(u => u.trim()).filter(Boolean)
+    : [];
+  const [idx, setIdx] = useState(0);
+
+  if (images.length === 0) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-secondary/10">
+        <ShoppingBag className="w-16 h-16 text-secondary/30" />
+      </div>
+    );
+  }
+
+  const prev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIdx(i => (i - 1 + images.length) % images.length);
+  };
+  const next = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIdx(i => (i + 1) % images.length);
+  };
+
+  return (
+    <div className="w-full h-full relative">
+      <img
+        src={images[idx]}
+        alt={`${name} photo ${idx + 1}`}
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        onError={e => (e.currentTarget.style.opacity = '0.3')}
+      />
+
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={prev}
+            className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-1 shadow opacity-0 group-hover:opacity-100 transition-opacity z-10"
+          >
+            <ChevronLeft className="w-4 h-4 text-gray-700" />
+          </button>
+          <button
+            onClick={next}
+            className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-1 shadow opacity-0 group-hover:opacity-100 transition-opacity z-10"
+          >
+            <ChevronRight className="w-4 h-4 text-gray-700" />
+          </button>
+
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-10">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={e => { e.stopPropagation(); setIdx(i); }}
+                className={`w-1.5 h-1.5 rounded-full transition-all ${i === idx ? 'bg-white w-3' : 'bg-white/60'}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState<number | undefined>(undefined);
@@ -71,22 +133,16 @@ export default function Products() {
               {products.map(product => {
                 const inCart = items.some(item => item.product.id === product.id);
                 return (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    key={product.id} 
+                    key={product.id}
                     className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300"
                   >
                     <div className="aspect-square bg-muted relative overflow-hidden">
-                      {product.imageUrl ? (
-                        <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-secondary/10">
-                          <ShoppingBag className="w-16 h-16 text-secondary/30" />
-                        </div>
-                      )}
+                      <ProductImageGallery imageUrl={product.imageUrl} name={product.name} />
                       {!product.inStock && (
-                        <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center">
+                        <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center z-20">
                           <span className="bg-black text-white px-4 py-1.5 rounded-full font-bold text-sm uppercase tracking-wider">Out of Stock</span>
                         </div>
                       )}
@@ -95,7 +151,7 @@ export default function Products() {
                       <div className="text-xs text-primary font-bold uppercase tracking-wider mb-2">{product.categoryName}</div>
                       <h3 className="text-xl font-bold mb-2">{product.name}</h3>
                       <p className="text-muted-foreground text-sm flex-1 mb-6 line-clamp-2">{product.description}</p>
-                      
+
                       <div className="flex items-center justify-between mt-auto">
                         <span className="text-2xl font-display font-bold text-foreground">₹{product.price}</span>
                         <button

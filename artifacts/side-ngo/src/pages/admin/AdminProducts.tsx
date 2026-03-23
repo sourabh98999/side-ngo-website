@@ -276,11 +276,12 @@ export default function AdminProducts() {
             </div>
             <div className="col-span-2">
               <DriveImageUpload
-                label="Product Image"
+                label="Product Images"
                 value={prodData.imageUrl}
                 onChange={url => setProdData({ ...prodData, imageUrl: url })}
                 folderPath={["Products", prodData.name || "Product"]}
-                placeholder="https://drive.google.com/... or any image URL"
+                multiple
+                placeholder="https://drive.google.com/... or any image URL (comma-separated)"
               />
             </div>
             <div className="col-span-2">
