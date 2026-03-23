@@ -93,8 +93,8 @@ export default function AdminTeam() {
                 label="Profile Photo"
                 value={formData.photoUrl}
                 onChange={url => setFormData({ ...formData, photoUrl: url })}
-                folderPath={["Team", formData.name || "Member"]}
-                placeholder="https://drive.google.com/... or any image URL"
+                folderPath={["team", formData.name || "member"]}
+                placeholder="https://res.cloudinary.com/... or any image URL"
               />
             </div>
             <div className="col-span-2">

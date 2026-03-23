@@ -5,21 +5,6 @@ import { Plus, Trash2, Calendar as CalendarIcon, Pencil, X } from 'lucide-react'
 import { format } from 'date-fns';
 import DriveImageUpload from '@/components/DriveImageUpload';
 
-function convertDriveUrl(url: string): string {
-  const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-  if (match) return `https://drive.google.com/uc?export=view&id=${match[1]}`;
-  const ucMatch = url.match(/id=([a-zA-Z0-9_-]+)/);
-  if (ucMatch) return `https://drive.google.com/uc?export=view&id=${ucMatch[1]}`;
-  return url;
-}
-
-function processImageUrls(raw: string): string {
-  return raw
-    .split(',')
-    .map(u => convertDriveUrl(u.trim()))
-    .filter(Boolean)
-    .join(',');
-}
 
 const EMPTY_FORM = { name: '', date: '', location: '', description: '', youtubeUrl: '', driveImageUrl: '' };
 
@@ -64,8 +49,7 @@ export default function AdminEvents() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const processed = processImageUrls(rawImages);
-    const payload = { ...formData, driveImageUrl: processed };
+    const payload = { ...formData, driveImageUrl: rawImages };
     if (mode === 'edit' && editingId !== null) {
       await updateEvent.mutateAsync({ id: editingId, data: payload });
     } else {
@@ -117,9 +101,9 @@ export default function AdminEvents() {
                 label="Event Photos"
                 value={rawImages}
                 onChange={setRawImages}
-                folderPath={["Events", `${formData.name || "Event"}_${formData.date || "NoDate"}`]}
+                folderPath={["events", `${formData.name || "Event"}_${formData.date || "NoDate"}`]}
                 multiple
-                placeholder="https://drive.google.com/... or any image URL (comma-separated)"
+                placeholder="https://res.cloudinary.com/... or any image URL (comma-separated)"
               />
             </div>
             <div className="col-span-2 flex justify-end gap-2 mt-2">

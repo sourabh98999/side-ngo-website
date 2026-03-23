@@ -86,7 +86,7 @@ export default function DriveImageUpload({ value, onChange, folderPath, label, m
         {uploading ? (
           <div className="flex flex-col items-center gap-1 text-pink-500">
             <Loader2 className="w-6 h-6 animate-spin" />
-            <span className="text-sm">Uploading to Google Drive...</span>
+            <span className="text-sm">Uploading to Cloudinary...</span>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1 text-gray-400">
@@ -131,7 +131,7 @@ export default function DriveImageUpload({ value, onChange, folderPath, label, m
         <input
           type="text"
           className="w-full border rounded-md p-2 text-sm"
-          placeholder={placeholder || "https://drive.google.com/... or any image URL"}
+          placeholder={placeholder || "https://res.cloudinary.com/... or any image URL"}
           value={value}
           onChange={e => onChange(e.target.value)}
         />

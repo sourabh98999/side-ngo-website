@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import multer from "multer";
-import { uploadToDrive } from "../googleDrive.js";
+import { uploadToCloudinary } from "../cloudinaryService.js";
 
 const router: IRouter = Router();
 const upload = multer({
@@ -27,7 +27,7 @@ router.post("/", upload.single("file"), async (req, res) => {
       return;
     }
 
-    const url = await uploadToDrive(
+    const url = await uploadToCloudinary(
       req.file.buffer,
       req.file.originalname,
       req.file.mimetype,

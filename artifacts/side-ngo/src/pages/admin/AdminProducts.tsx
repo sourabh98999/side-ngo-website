@@ -279,9 +279,9 @@ export default function AdminProducts() {
                 label="Product Images"
                 value={prodData.imageUrl}
                 onChange={url => setProdData({ ...prodData, imageUrl: url })}
-                folderPath={["Products", prodData.name || "Product"]}
+                folderPath={["products", prodData.name || "product"]}
                 multiple
-                placeholder="https://drive.google.com/... or any image URL (comma-separated)"
+                placeholder="https://res.cloudinary.com/... or any image URL (comma-separated)"
               />
             </div>
             <div className="col-span-2">

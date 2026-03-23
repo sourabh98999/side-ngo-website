@@ -27,3 +27,10 @@ timeoutMs = 20000
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+CLOUDINARY_CLOUD_NAME = "dvm1tgth"
+CLOUDINARY_API_KEY = "266345774416217"
+CLOUDINARY_API_SECRET = "z0ZyrQS9TAQ9aRAKwfV3mkxIuh0"
