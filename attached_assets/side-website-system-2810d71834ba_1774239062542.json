@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "side-website-system",
+  "private_key_id": "2810d71834ba94f138e8f5bafbe9098cff998332",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEuwIBADANBgkqhkiG9w0BAQEFAASCBKUwggShAgEAAoIBAQDO5MQo+OcOcWDM\nETu8svN0F+bCrDZ+O0EebkPJ5g8Kd3nmxNojw8BTOBntUv91uvLNzGjZwPFGuNQP\nBvvYdxDcC7QTKyeBY0SKCZXsJBPa2HAV1j5ngwiRC5bNScpI7gXSMgcCSjO7cqhq\n0NNPoVif1orQjbMGTywAxkyo+Ae89BFYNIvh4X18p3gKfdFJZYhptSWzdPQojhuP\nikMZrDRAF/qdU8yRtE+dUZAtjjpbA3A2ODSPJMPjPa2Z6w6I7bovUXBkxT6o/HSJ\npFS+Tgkd5yvCUsL4hvtDgBT72Hg+GmTNM63VdkgihgCwJWswnSiB63qGEhT+UFFQ\nTAWbYEMhAgMBAAECgf9Gj4H1m+HD1GEQdOiPR/7wkwV7/cXtU3joHteeOupgM6hZ\nZ2gi1qY0+JHGulDr3CXCLvrQbbo9gvBV5ovZZheEkwuH9/j1CVnKlZ7ndqNnQu/q\n/I4nXeSH9NN/tjcQUxEjErwIEf1VxfvPBIHQAhiTFXoFabwAQDD4jJCANKl7IsM9\noHnDdtV865KFzw/lu+WUJsAOZO2s1KrLxFZ1nrjjkpinLpHJLEnHlk11TAcZLczX\nsSW9ihinkryialROvl7Fbo1Tp73eyASsBmdoWjvTDs1NCY8ED+1ElEteCwiylEG/\nL3Op4zJ7Nfii34xj3nNdqry2FFanNZvH3oZ1uAcCgYEA+mQ4iO7Ln+KIXZIKe9uW\nBVIQwRfGqG3ej0QPXzwJPiih+dGhghZ4N7X8hf+SnN6oWgCZuWWqAMosFcLsG7Ol\nSiaEFNmJgOGE1RIyZ027J7FEdZMxT/xs71/51zzJDS+xzcWw39Zjc+PvEW7IZ1Jh\nSin4zld916/CQQ1HK4CmiLMCgYEA04cfZmdb4V9c2YDlpXT4iV27Td58bOVZTdxS\nxnCBRJqKbm/GuL0xrwumnkHd2Mic3ihO2u7HRBmMkiKBQP88QfweTItA/GU+kIYw\nJtApif1oiW4VXVOj9AXIupY1RCncrl4/RdFCbhNd0/0OAVnDj5r4uSzQIb9M3CQo\nU6jGZtsCgYA/NU2QQ7fjhKwn8tXyrlwQu8a+9+GOYy3rvKKkx+MNbfR1vBWpYUK3\nzZkRupKoRwz4q24i/ycLS/4VAD/aPl9beJ2fJcswXb3Ki+1tZpH4UyeVBrNMHczi\nILhRPWcDjSa1a1JbLyOr/b48CFtOud0Ve8LzU+LQr+25vkBZGwDvQQKBgQDOSuqB\nqW2/J4zbBs1whtpYxZQFRmVconRs7eHAbDp12K4HNHW+96y7xYYSs7QTVts+Alud\nQuANd0lTv9kEtadjxukZx3lybZ8NvgC56auJSx2nYjft08ODGh0Ac7uxJY52c64L\nfiDmT3bjZtlA0fVaWU4W8jBtqS7hR1YY+PG9nwKBgEKenwhKUyEtf/SsNZrcfjNz\nymuF66NGpe+9gDAVxLd44fZChBsojGbuMcCifKAk3c3pfZW1ieIG3kYPFkPHRU4b\nmitroyH0ZIrqLp0dZN7X+pdlti4zayk3P+LAFMw6kybP7SSHOzfh41j8XD7oy8YV\nzmC311VrGltFvXY7yE6e\n-----END PRIVATE KEY-----\n",
+  "client_email": "side-drive-service@side-website-system.iam.gserviceaccount.com",
+  "client_id": "114509048017528795485",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/side-drive-service%40side-website-system.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
