@@ -141,6 +141,12 @@ export default function Products() {
                   >
                     <div className="aspect-square bg-muted relative overflow-hidden">
                       <ProductImageGallery imageUrl={product.imageUrl} name={product.name} />
+                      {/* 50% OFF badge */}
+                      {product.inStock && (
+                        <div className="absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                          50% OFF
+                        </div>
+                      )}
                       {!product.inStock && (
                         <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center z-20">
                           <span className="bg-black text-white px-4 py-1.5 rounded-full font-bold text-sm uppercase tracking-wider">Out of Stock</span>
@@ -153,7 +159,14 @@ export default function Products() {
                       <p className="text-muted-foreground text-sm flex-1 mb-6 line-clamp-2">{product.description}</p>
 
                       <div className="flex items-center justify-between mt-auto">
-                        <span className="text-2xl font-display font-bold text-foreground">₹{product.price}</span>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground line-through">
+                            ₹{(Number(product.price) * 2).toLocaleString('en-IN')}
+                          </span>
+                          <span className="text-2xl font-display font-bold text-foreground">
+                            ₹{Number(product.price).toLocaleString('en-IN')}
+                          </span>
+                        </div>
                         <button
                           disabled={!product.inStock}
                           onClick={() => handleAdd(product)}
