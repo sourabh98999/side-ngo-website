@@ -1,11 +1,135 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Layout } from '@/components/Layout';
 import { useProducts, useCategories } from '@/hooks/use-products';
 import { useCart } from '@/contexts/CartContext';
-import { ShoppingBag, Check, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ShoppingBag, Check, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
-function ProductImageGallery({ imageUrl, name }: { imageUrl: string | null; name: string }) {
+interface ProductLightboxProps {
+  product: any;
+  images: string[];
+  startIndex: number;
+  onClose: () => void;
+}
+
+function ProductLightbox({ product, images, startIndex, onClose }: ProductLightboxProps) {
+  const [idx, setIdx] = useState(startIndex);
+
+  const prev = useCallback(() => setIdx(i => (i === 0 ? images.length - 1 : i - 1)), [images.length]);
+  const next = useCallback(() => setIdx(i => (i === images.length - 1 ? 0 : i + 1)), [images.length]);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'ArrowLeft') prev();
+      else if (e.key === 'ArrowRight') next();
+      else if (e.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [prev, next, onClose]);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex flex-col bg-black/97"
+      onClick={onClose}
+    >
+      {/* Top bar */}
+      <div className="flex items-center justify-between px-5 py-3 shrink-0 z-10" onClick={e => e.stopPropagation()}>
+        <div>
+          <p className="text-white font-semibold text-base leading-tight">{product.name}</p>
+          {product.categoryName && (
+            <p className="text-white/50 text-xs mt-0.5 uppercase tracking-wider">{product.categoryName}</p>
+          )}
+        </div>
+        <div className="flex items-center gap-4">
+          {images.length > 1 && (
+            <span className="text-white/60 text-sm font-medium">{idx + 1} / {images.length}</span>
+          )}
+          <button
+            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            onClick={onClose}
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Main image */}
+      <div className="flex-1 flex items-center justify-center relative min-h-0 px-16">
+        {images.length > 1 && (
+          <button
+            className="absolute left-3 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-10"
+            onClick={e => { e.stopPropagation(); prev(); }}
+          >
+            <ChevronLeft className="w-7 h-7" />
+          </button>
+        )}
+
+        <div className="w-full h-full flex items-center justify-center" onClick={e => e.stopPropagation()}>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={idx}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              src={images[idx]}
+              alt={`${product.name} photo ${idx + 1}`}
+              className="max-h-full max-w-full object-contain rounded-lg shadow-2xl"
+              style={{ maxHeight: 'calc(100vh - 160px)' }}
+            />
+          </AnimatePresence>
+        </div>
+
+        {images.length > 1 && (
+          <button
+            className="absolute right-3 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-10"
+            onClick={e => { e.stopPropagation(); next(); }}
+          >
+            <ChevronRight className="w-7 h-7" />
+          </button>
+        )}
+      </div>
+
+      {/* Thumbnail strip */}
+      {images.length > 1 && (
+        <div className="shrink-0 py-3 px-4 flex justify-center" onClick={e => e.stopPropagation()}>
+          <div className="flex gap-2 overflow-x-auto max-w-full pb-1">
+            {images.map((src, i) => (
+              <button
+                key={i}
+                onClick={() => setIdx(i)}
+                className={`shrink-0 w-14 h-14 rounded-lg overflow-hidden border-2 transition-all ${
+                  i === idx ? 'border-white opacity-100 scale-105' : 'border-transparent opacity-45 hover:opacity-70'
+                }`}
+              >
+                <img src={src} alt="" className="w-full h-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+function ProductImageGallery({
+  imageUrl,
+  name,
+  onImageClick,
+}: {
+  imageUrl: string | null;
+  name: string;
+  onImageClick: (index: number) => void;
+}) {
   const images = imageUrl
     ? imageUrl.split(',').map(u => u.trim()).filter(Boolean)
     : [];
@@ -29,13 +153,23 @@ function ProductImageGallery({ imageUrl, name }: { imageUrl: string | null; name
   };
 
   return (
-    <div className="w-full h-full relative">
+    <div
+      className="w-full h-full relative cursor-zoom-in"
+      onClick={() => onImageClick(idx)}
+    >
       <img
         src={images[idx]}
         alt={`${name} photo ${idx + 1}`}
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         onError={e => (e.currentTarget.style.opacity = '0.3')}
       />
+
+      {/* Zoom hint */}
+      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+        <div className="bg-black/40 rounded-full p-2">
+          <ZoomIn className="w-5 h-5 text-white" />
+        </div>
+      </div>
 
       {images.length > 1 && (
         <>
@@ -73,6 +207,7 @@ export default function Products() {
   const { data: products, isLoading } = useProducts(activeCategory);
   const { addItem, items } = useCart();
   const [addedId, setAddedId] = useState<number | null>(null);
+  const [lightbox, setLightbox] = useState<{ product: any; images: string[]; startIndex: number } | null>(null);
 
   const handleAdd = (product: any) => {
     addItem(product);
@@ -80,8 +215,25 @@ export default function Products() {
     setTimeout(() => setAddedId(null), 2000);
   };
 
+  function openLightbox(product: any, startIndex: number) {
+    const images = (product.imageUrl || '').split(',').map((u: string) => u.trim()).filter(Boolean);
+    if (images.length === 0) return;
+    setLightbox({ product, images, startIndex });
+  }
+
   return (
     <Layout>
+      <AnimatePresence>
+        {lightbox && (
+          <ProductLightbox
+            product={lightbox.product}
+            images={lightbox.images}
+            startIndex={lightbox.startIndex}
+            onClose={() => setLightbox(null)}
+          />
+        )}
+      </AnimatePresence>
+
       <div className="bg-accent/10 py-20 border-b border-border relative overflow-hidden">
         <div className="absolute right-0 top-0 w-1/3 h-full opacity-10 hidden md:block">
           <img src={`${import.meta.env.BASE_URL}images/hero-products.png`} className="w-full h-full object-cover" alt="Products" />
@@ -93,6 +245,7 @@ export default function Products() {
           </p>
         </div>
       </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row gap-8">
         {/* Categories Sidebar */}
         <div className="w-full md:w-64 shrink-0">
@@ -140,7 +293,11 @@ export default function Products() {
                     className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-300"
                   >
                     <div className="aspect-square bg-muted relative overflow-hidden">
-                      <ProductImageGallery imageUrl={product.imageUrl} name={product.name} />
+                      <ProductImageGallery
+                        imageUrl={product.imageUrl}
+                        name={product.name}
+                        onImageClick={(idx) => openLightbox(product, idx)}
+                      />
                       {/* Discount badge */}
                       {product.inStock && Number(product.discount) > 0 && (
                         <div className="absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
