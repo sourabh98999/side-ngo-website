@@ -72,13 +72,17 @@ export function CartDrawer() {
                     <div className="flex-1">
                       <h3 className="font-semibold text-foreground">{item.product.name}</h3>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-xs text-muted-foreground line-through">
-                          ₹{(Number(item.product.price) * 2).toLocaleString('en-IN')}
-                        </span>
+                        {Number(item.product.discount) > 0 && (
+                          <span className="text-xs text-muted-foreground line-through">
+                            ₹{Math.round(Number(item.product.price) / (1 - Number(item.product.discount) / 100)).toLocaleString('en-IN')}
+                          </span>
+                        )}
                         <span className="text-primary font-bold">
                           ₹{Number(item.product.price).toLocaleString('en-IN')}
                         </span>
-                        <span className="text-xs bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded">50% OFF</span>
+                        {Number(item.product.discount) > 0 && (
+                          <span className="text-xs bg-red-100 text-red-600 font-bold px-1.5 py-0.5 rounded">{item.product.discount}% OFF</span>
+                        )}
                       </div>
                       
                       <div className="flex items-center gap-4 mt-3">
@@ -110,25 +114,40 @@ export function CartDrawer() {
               )}
             </div>
 
-            {items.length > 0 && (
+            {items.length > 0 && (() => {
+              const originalTotal = items.reduce((sum, item) => {
+                const disc = Number(item.product.discount);
+                const price = Number(item.product.price);
+                const mrp = disc > 0 ? Math.round(price / (1 - disc / 100)) : price;
+                return sum + mrp * item.quantity;
+              }, 0);
+              const savings = originalTotal - totalPrice;
+              const hasAnyDiscount = items.some(i => Number(i.product.discount) > 0);
+              return (
               <div className="p-6 border-t border-border bg-card">
                 <div className="space-y-2 mb-4">
-                  <div className="flex justify-between items-center text-sm text-muted-foreground">
-                    <span>Original Price</span>
-                    <span className="line-through">₹{(totalPrice * 2).toLocaleString('en-IN')}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm text-green-600 font-medium">
-                    <span>Discount (50% OFF)</span>
-                    <span>− ₹{totalPrice.toLocaleString('en-IN')}</span>
-                  </div>
-                  <div className="h-px bg-border my-2" />
+                  {hasAnyDiscount && (
+                    <>
+                      <div className="flex justify-between items-center text-sm text-muted-foreground">
+                        <span>Original Price</span>
+                        <span className="line-through">₹{originalTotal.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div className="flex justify-between items-center text-sm text-green-600 font-medium">
+                        <span>Discount</span>
+                        <span>− ₹{savings.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div className="h-px bg-border my-2" />
+                    </>
+                  )}
                   <div className="flex justify-between items-center text-lg font-semibold">
                     <span>Total Estimated</span>
                     <span className="text-2xl text-primary font-display">₹{totalPrice.toLocaleString('en-IN')}</span>
                   </div>
-                  <p className="text-xs text-green-600 font-medium text-right">
-                    You save ₹{totalPrice.toLocaleString('en-IN')} on this order 🎉
-                  </p>
+                  {hasAnyDiscount && savings > 0 && (
+                    <p className="text-xs text-green-600 font-medium text-right">
+                      You save ₹{savings.toLocaleString('en-IN')} on this order 🎉
+                    </p>
+                  )}
                 </div>
                 <button 
                   onClick={() => {
@@ -143,7 +162,8 @@ export function CartDrawer() {
                   No payment required now. We will contact you to confirm.
                 </p>
               </div>
-            )}
+              );
+            })()}
           </motion.div>
         </>
       )}

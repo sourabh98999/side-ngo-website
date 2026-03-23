@@ -8,7 +8,7 @@ import {
 import { Plus, Trash2, FolderPlus, Pencil, X, Tag, ChevronDown, ChevronUp } from 'lucide-react';
 import DriveImageUpload from '@/components/DriveImageUpload';
 
-const EMPTY_PROD = { name: '', price: 0, description: '', imageUrl: '', categoryId: undefined as number | undefined, inStock: true };
+const EMPTY_PROD = { name: '', price: 0, description: '', imageUrl: '', categoryId: undefined as number | undefined, inStock: true, discount: 0 };
 const EMPTY_CAT = { name: '', description: '' };
 
 export default function AdminProducts() {
@@ -51,6 +51,7 @@ export default function AdminProducts() {
       imageUrl: prod.imageUrl || '',
       categoryId: prod.categoryId || undefined,
       inStock: prod.inStock,
+      discount: Number(prod.discount) || 0,
     });
     setEditingProdId(prod.id);
     setProdMode('edit');
@@ -268,6 +269,24 @@ export default function AdminProducts() {
                 {categories?.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                Discount (%) <span className="text-gray-400 font-normal">— set 0 for no discount</span>
+              </label>
+              <input
+                type="number" min="0" max="99" step="1"
+                className="w-full border rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                value={prodData.discount}
+                onChange={e => setProdData({ ...prodData, discount: Math.min(99, Math.max(0, parseInt(e.target.value) || 0)) })}
+                placeholder="e.g. 30 for 30% off"
+              />
+              {prodData.discount > 0 && prodData.price > 0 && (
+                <p className="text-xs text-gray-500 mt-1">
+                  MRP shown: <span className="line-through">₹{Math.round(prodData.price / (1 - prodData.discount / 100)).toLocaleString('en-IN')}</span>
+                  {' '}→ Sale: ₹{Number(prodData.price).toLocaleString('en-IN')}
+                </p>
+              )}
+            </div>
             <div className="flex items-end pb-2">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={prodData.inStock} onChange={e => setProdData({ ...prodData, inStock: e.target.checked })} className="w-5 h-5 rounded" />
@@ -310,7 +329,7 @@ export default function AdminProducts() {
             <tr>
               <th className="p-4 font-medium text-gray-500">Product</th>
               <th className="p-4 font-medium text-gray-500">Category</th>
-              <th className="p-4 font-medium text-gray-500">Price</th>
+              <th className="p-4 font-medium text-gray-500">Price / Discount</th>
               <th className="p-4 font-medium text-gray-500">Status</th>
               <th className="p-4 font-medium text-gray-500 text-right">Actions</th>
             </tr>
@@ -331,7 +350,12 @@ export default function AdminProducts() {
                   </div>
                 </td>
                 <td className="p-4 text-sm text-gray-600">{prod.categoryName || '—'}</td>
-                <td className="p-4 font-medium text-gray-800">₹{Number(prod.price).toLocaleString('en-IN')}</td>
+                <td className="p-4">
+                  <div className="font-medium text-gray-800">₹{Number(prod.price).toLocaleString('en-IN')}</div>
+                  {Number(prod.discount) > 0 && (
+                    <div className="text-xs text-red-500 font-semibold">{prod.discount}% OFF</div>
+                  )}
+                </td>
                 <td className="p-4">
                   <span className={`px-2 py-1 rounded-full text-xs font-bold ${prod.inStock ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                     {prod.inStock ? 'In Stock' : 'Out of Stock'}

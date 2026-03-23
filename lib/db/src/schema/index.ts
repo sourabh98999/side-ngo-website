@@ -49,6 +49,7 @@ export const productsTable = pgTable("products", {
   imageUrl: text("image_url"),
   categoryId: integer("category_id").references(() => productCategoriesTable.id),
   inStock: boolean("in_stock").notNull().default(true),
+  discount: integer("discount").notNull().default(0),
 });
 
 export const insertProductSchema = createInsertSchema(productsTable).omit({ id: true });

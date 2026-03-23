@@ -141,10 +141,10 @@ export default function Products() {
                   >
                     <div className="aspect-square bg-muted relative overflow-hidden">
                       <ProductImageGallery imageUrl={product.imageUrl} name={product.name} />
-                      {/* 50% OFF badge */}
-                      {product.inStock && (
+                      {/* Discount badge */}
+                      {product.inStock && Number(product.discount) > 0 && (
                         <div className="absolute top-3 left-3 z-10 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
-                          50% OFF
+                          {product.discount}% OFF
                         </div>
                       )}
                       {!product.inStock && (
@@ -160,9 +160,11 @@ export default function Products() {
 
                       <div className="flex items-center justify-between mt-auto">
                         <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground line-through">
-                            ₹{(Number(product.price) * 2).toLocaleString('en-IN')}
-                          </span>
+                          {Number(product.discount) > 0 && (
+                            <span className="text-xs text-muted-foreground line-through">
+                              ₹{Math.round(Number(product.price) / (1 - Number(product.discount) / 100)).toLocaleString('en-IN')}
+                            </span>
+                          )}
                           <span className="text-2xl font-display font-bold text-foreground">
                             ₹{Number(product.price).toLocaleString('en-IN')}
                           </span>
