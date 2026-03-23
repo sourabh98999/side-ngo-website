@@ -112,7 +112,7 @@ function Lightbox({ event, items, startIndex, onClose }: LightboxProps) {
               >
                 <iframe
                   className="w-full h-full"
-                  src={`https://www.youtube.com/embed/${current.src}?autoplay=1`}
+                  src={`https://www.youtube.com/embed/${current.src}`}
                   title={event.name}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -272,33 +272,6 @@ export default function Events() {
                     )}
                   </div>
 
-                  {/* Thumbnail strip — each thumb opens gallery at that index */}
-                  {images.length > 1 && (
-                    <div className="flex gap-1 px-2 pt-2">
-                      {images.slice(1, 5).map((url: string, i: number) => {
-                        const galleryIndex = (ytId ? 1 : 0) + i + 1;
-                        return (
-                          <div
-                            key={i}
-                            className="flex-1 h-14 rounded-lg overflow-hidden bg-gray-100 relative cursor-pointer group/thumb"
-                            onClick={() => openGallery(event, galleryIndex)}
-                          >
-                            <img
-                              src={url}
-                              alt=""
-                              className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-300"
-                              onError={e => (e.currentTarget.parentElement!.style.display = 'none')}
-                            />
-                            {i === 3 && images.length > 5 && (
-                              <div className="absolute inset-0 bg-black/55 flex items-center justify-center text-white font-bold text-sm">
-                                +{images.length - 5}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
 
                   {/* Content */}
                   <div className="p-6 flex-1 flex flex-col">
