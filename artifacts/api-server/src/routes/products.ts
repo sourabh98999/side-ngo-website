@@ -76,6 +76,7 @@ router.get("/", async (req, res) => {
         categoryId: productsTable.categoryId,
         categoryName: productCategoriesTable.name,
         inStock: productsTable.inStock,
+        discount: productsTable.discount,
       })
       .from(productsTable)
       .leftJoin(productCategoriesTable, eq(productsTable.categoryId, productCategoriesTable.id))
@@ -105,6 +106,7 @@ router.post("/", async (req, res) => {
       categoryId: productsTable.categoryId,
       categoryName: productCategoriesTable.name,
       inStock: productsTable.inStock,
+      discount: productsTable.discount,
     }).from(productsTable).leftJoin(productCategoriesTable, eq(productsTable.categoryId, productCategoriesTable.id)).where(eq(productsTable.id, product.id));
     res.status(201).json(full);
   } catch (err) {
@@ -145,6 +147,7 @@ router.put("/:id", async (req, res) => {
       categoryId: productsTable.categoryId,
       categoryName: productCategoriesTable.name,
       inStock: productsTable.inStock,
+      discount: productsTable.discount,
     }).from(productsTable).leftJoin(productCategoriesTable, eq(productsTable.categoryId, productCategoriesTable.id)).where(eq(productsTable.id, id));
     if (!full) {
       res.status(404).json({ error: "Product not found" });
