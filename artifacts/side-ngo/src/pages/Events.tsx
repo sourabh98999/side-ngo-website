@@ -162,7 +162,8 @@ function Lightbox({ event, items, startIndex, onClose }: LightboxProps) {
 }
 
 export default function Events() {
-  const { data: events, isLoading } = useEvents();
+  const { data: rawEvents, isLoading } = useEvents();
+  const events = [...(rawEvents || [])].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   const [gallery, setGallery] = useState<{ event: any; items: GalleryItem[]; startIndex: number } | null>(null);
 
   function openGallery(event: any, startIndex = 0) {

@@ -20,7 +20,9 @@ export default function Home() {
   const { data: events, isLoading: eventsLoading } = useEvents();
   const { data: products, isLoading: productsLoading } = useProducts();
   const { addItem } = useCart();
-  const latestEvents = events?.slice(0, 3) || [];
+  const latestEvents = [...(events || [])]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 3);
   const featuredProducts = products?.slice(0, 4) || [];
 
   const stats = [
