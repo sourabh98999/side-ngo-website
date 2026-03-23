@@ -344,7 +344,7 @@ export default function AdminProducts() {
                 <td className="p-4 font-medium">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded border bg-gray-50 overflow-hidden shrink-0">
-                      {prod.imageUrl && <img src={prod.imageUrl} className="w-full h-full object-cover" onError={e => (e.currentTarget.style.display = 'none')} />}
+                      {prod.imageUrl && <img src={prod.imageUrl.split(',')[0].trim()} className="w-full h-full object-cover" onError={e => (e.currentTarget.style.display = 'none')} />}
                     </div>
                     <span className="truncate max-w-[160px]">{prod.name}</span>
                   </div>

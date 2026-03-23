@@ -152,7 +152,7 @@ export default function Checkout() {
                 {items.map((item, idx) => (
                   <div key={idx} className="flex gap-4 bg-card p-4 rounded-xl border border-border/50">
                     <div className="w-16 h-16 rounded-lg bg-muted overflow-hidden flex-shrink-0">
-                      {item.product.imageUrl && <img src={item.product.imageUrl} className="w-full h-full object-cover" />}
+                      {item.product.imageUrl && <img src={item.product.imageUrl.split(',')[0].trim()} className="w-full h-full object-cover" />}
                     </div>
                     <div className="flex-1">
                       <h4 className="font-semibold text-sm line-clamp-1">{item.product.name}</h4>
