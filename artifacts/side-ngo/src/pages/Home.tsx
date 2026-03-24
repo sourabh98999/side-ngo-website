@@ -373,14 +373,26 @@ export default function Home() {
                         {product.categoryName}
                       </div>
                     )}
+                    {Number(product.discount) > 0 && (
+                      <div className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                        {product.discount}% OFF
+                      </div>
+                    )}
                   </div>
                   <div className="p-5">
                     <h3 className="font-bold text-base mb-1 line-clamp-1">{product.name}</h3>
                     <p className="text-xs text-muted-foreground mb-3 line-clamp-2">{product.description}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-primary">
-                        ₹{Number(product.price).toLocaleString('en-IN')}
-                      </span>
+                      <div className="flex flex-col">
+                        {Number(product.discount) > 0 && (
+                          <span className="text-xs text-muted-foreground line-through">
+                            ₹{Math.round(Number(product.price) / (1 - Number(product.discount) / 100)).toLocaleString('en-IN')}
+                          </span>
+                        )}
+                        <span className="text-lg font-bold text-primary">
+                          ₹{Number(product.price).toLocaleString('en-IN')}
+                        </span>
+                      </div>
                       <button
                         onClick={() => addItem({ id: product.id, name: product.name, price: Number(product.price), imageUrl: product.imageUrl ?? undefined })}
                         className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:shadow-md hover:-translate-y-0.5 transition-all"
