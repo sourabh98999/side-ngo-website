@@ -96,7 +96,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="h-12 w-12 object-contain group-hover:scale-105 transition-transform"
               />
               <div>
-                <h1 className="text-2xl font-display font-bold text-foreground leading-none tracking-tight">SIDE</h1>
+                <h1 className="text-2xl font-display font-bold leading-none tracking-tight text-[#e25a87]">SIDE</h1>
               </div>
             </Link>
 
