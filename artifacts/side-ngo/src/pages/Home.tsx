@@ -23,7 +23,7 @@ export default function Home() {
   const latestEvents = [...(events || [])]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3);
-  const featuredProducts = products?.slice(0, 4) || [];
+  const featuredProducts = products?.filter((p) => p.inStock).slice(0, 4) || [];
 
   const stats = [
     { label: 'Years of Service', value: '49+', icon: Heart, color: 'text-primary' },
@@ -373,9 +373,14 @@ export default function Home() {
                         {product.categoryName}
                       </div>
                     )}
-                    {Number(product.discount) > 0 && (
+                    {product.inStock && Number(product.discount) > 0 && (
                       <div className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
                         {product.discount}% OFF
+                      </div>
+                    )}
+                    {!product.inStock && (
+                      <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex items-center justify-center z-20">
+                        <span className="bg-black text-white px-4 py-1.5 rounded-full font-bold text-sm uppercase tracking-wider">Out of Stock</span>
                       </div>
                     )}
                   </div>
@@ -394,10 +399,15 @@ export default function Home() {
                         </span>
                       </div>
                       <button
-                        onClick={() => addItem(product)}
-                        className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:shadow-md hover:-translate-y-0.5 transition-all"
+                        disabled={!product.inStock}
+                        onClick={() => product.inStock && addItem(product)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                          product.inStock
+                            ? 'bg-primary text-white hover:shadow-md hover:-translate-y-0.5'
+                            : 'bg-muted text-muted-foreground cursor-not-allowed'
+                        }`}
                       >
-                        Add to Cart
+                        {product.inStock ? 'Add to Cart' : 'Out of Stock'}
                       </button>
                     </div>
                   </div>
