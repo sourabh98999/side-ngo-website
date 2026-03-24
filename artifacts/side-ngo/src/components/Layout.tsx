@@ -95,7 +95,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 alt="SIDE NGO Logo"
                 className="h-14 w-auto object-contain group-hover:scale-105 transition-transform"
               />
-              <h1 className="text-2xl font-display font-bold text-foreground leading-none tracking-tight">SIDE</h1>
+              <h1 className="text-2xl font-display font-bold leading-none tracking-tight text-[#e25a87]">SIDE</h1>
             </Link>
 
             {/* Desktop Nav */}
@@ -145,7 +145,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </header>
-
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-[72px] z-30 bg-white border-t border-border lg:hidden flex flex-col py-6 px-6 overflow-y-auto">
@@ -168,14 +167,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       )}
-
       <CartDrawer />
-
       {/* Main Content */}
       <main className="flex-grow pt-[88px]">
         {children}
       </main>
-
       {/* Footer */}
       <footer className="bg-foreground/95 text-white mt-20 pt-16 pb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
