@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Menu, X, ShoppingBag, Mail, Phone, MapPin } from 'lucide-react';
+import { Menu, X, ShoppingBag, HeartHandshake, Mail, Phone, MapPin } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { CartDrawer } from './CartDrawer';
 import { useSettings } from '@/hooks/use-settings';
@@ -90,12 +90,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex justify-between items-center">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <img
-                src="/side-logo.png"
-                alt="SIDE NGO Logo"
-                className="h-20 w-auto object-contain group-hover:scale-105 transition-transform"
-              />
-              <h1 className="text-2xl font-display font-bold leading-none tracking-tight text-[#e25a87]">SIDE</h1>
+              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/30 group-hover:scale-105 transition-transform">
+                <HeartHandshake className="w-7 h-7" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-display font-bold text-foreground leading-none tracking-tight">SIDE</h1>
+              </div>
             </Link>
 
             {/* Desktop Nav */}
@@ -179,12 +179,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             {/* Brand + Social */}
             <div>
-              <Link href="/" className="flex items-center mb-5">
-                <img
-                  src="/side-logo.png"
-                  alt="SIDE NGO Logo"
-                  className="h-16 w-auto object-contain"
-                />
+              <Link href="/" className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-full bg-primary/30 flex items-center justify-center text-primary">
+                  <HeartHandshake className="w-5 h-5" />
+                </div>
+                <h2 className="text-xl font-display font-bold text-white">SIDE NGO</h2>
               </Link>
               <p className="text-white/60 text-sm leading-relaxed max-w-xs mb-6">
                 Society for Integrated Development Through Empowerment. Working towards a brighter future for women and children since 1975.
