@@ -91,12 +91,12 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-muted relative"
+            className="rounded-3xl overflow-hidden shadow-2xl bg-muted"
           >
             <img
               src="/group-photo.jpg"
               alt="SIDE NGO group photo"
-              className="w-full h-full object-contain"
+              className="w-full h-auto block"
             />
           </motion.div>
         </div>
