@@ -93,7 +93,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <img
                 src="/side-logo.png"
                 alt="SIDE NGO Logo"
-                className="h-14 w-auto object-contain group-hover:scale-105 transition-transform"
+                className="h-20 w-auto object-contain group-hover:scale-105 transition-transform"
               />
               <h1 className="text-2xl font-display font-bold leading-none tracking-tight text-[#e25a87]">SIDE</h1>
             </Link>
