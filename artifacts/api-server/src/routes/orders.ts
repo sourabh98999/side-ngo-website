@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, ordersTable, insertOrderSchema } from "@workspace/db";
 import { desc, eq } from "drizzle-orm";
-import { sendOrderNotification } from "../email.js";
+import { sendOrderNotification, sendOrderConfirmation } from "../email.js";
 
 const router: IRouter = Router();
 
@@ -26,8 +26,12 @@ router.post("/", async (req, res) => {
     const [order] = await db.insert(ordersTable).values({ ...parsed.data, status: "pending" }).returning();
     res.status(201).json(order);
 
-    sendOrderNotification({ ...order, totalAmount: String(order.totalAmount) }).catch(e =>
-      req.log.warn({ err: e }, "Order email notification failed (non-fatal)")
+    const orderPayload = { ...order, totalAmount: String(order.totalAmount) };
+    sendOrderNotification(orderPayload).catch(e =>
+      req.log.warn({ err: e }, "Order notification to admin failed (non-fatal)")
+    );
+    sendOrderConfirmation(orderPayload).catch(e =>
+      req.log.warn({ err: e }, "Order confirmation to customer failed (non-fatal)")
     );
   } catch (err) {
     req.log.error(err);

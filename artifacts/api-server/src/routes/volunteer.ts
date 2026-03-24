@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { sendVolunteerNotification } from "../email.js";
+import { sendVolunteerNotification, sendVolunteerConfirmation } from "../email.js";
 
 const router: IRouter = Router();
 
@@ -17,7 +17,10 @@ router.post("/", async (req, res) => {
     res.status(200).json({ success: true, message: "Application received" });
 
     sendVolunteerNotification({ name, email, phone, area, message }).catch(e =>
-      req.log.warn({ err: e }, "Volunteer email notification failed (non-fatal)")
+      req.log.warn({ err: e }, "Volunteer notification to admin failed (non-fatal)")
+    );
+    sendVolunteerConfirmation({ name, email, phone, area, message }).catch(e =>
+      req.log.warn({ err: e }, "Volunteer confirmation to applicant failed (non-fatal)")
     );
   } catch (err) {
     req.log.error(err);
