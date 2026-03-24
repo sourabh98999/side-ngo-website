@@ -89,12 +89,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             {/* Logo */}
-            <Link href="/" className="flex items-center group">
+            <Link href="/" className="flex items-center gap-3 group">
               <img
                 src="/side-logo.png"
                 alt="SIDE NGO Logo"
-                className="h-16 w-auto object-contain group-hover:scale-105 transition-transform"
+                className="h-14 w-auto object-contain group-hover:scale-105 transition-transform"
               />
+              <h1 className="text-2xl font-display font-bold text-foreground leading-none tracking-tight">SIDE</h1>
             </Link>
 
             {/* Desktop Nav */}
