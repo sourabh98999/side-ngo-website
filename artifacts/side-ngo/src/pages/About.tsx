@@ -96,7 +96,7 @@ export default function About() {
             <img
               src="/group-photo.jpg"
               alt="SIDE NGO group photo"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </motion.div>
         </div>
