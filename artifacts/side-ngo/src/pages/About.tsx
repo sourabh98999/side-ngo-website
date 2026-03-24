@@ -69,13 +69,28 @@ export default function About() {
           </p>
         </div>
       </div>
+      {/* Full-width group photo */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mb-0">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="rounded-3xl overflow-hidden shadow-2xl"
+        >
+          <img
+            src="/group-photo.jpg"
+            alt="SIDE NGO group photo"
+            className="w-full h-auto block"
+          />
+        </motion.div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* History */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+        <div className="mb-24">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="prose prose-lg prose-p:text-muted-foreground max-w-none"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="prose prose-lg prose-p:text-muted-foreground max-w-3xl mx-auto text-center"
           >
             <h2 className="font-display text-4xl text-foreground mb-6">Our History</h2>
             <p>
@@ -87,18 +102,6 @@ export default function About() {
               Registered under the Societies Registration Act XXI Of 1860 (S/489/District. South/2011), we have grown
               from a small initiative to a structured organization deeply rooted in the communities of New Delhi.
             </p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="rounded-3xl overflow-hidden shadow-2xl bg-muted flex items-center justify-center"
-            style={{ height: 420 }}
-          >
-            <img
-              src="/group-photo.jpg"
-              alt="SIDE NGO group photo"
-              className="w-full h-full object-contain"
-            />
           </motion.div>
         </div>
 
