@@ -185,7 +185,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <img
                   src="/side-logo.png"
                   alt="SIDE NGO Logo"
-                  className="h-10 w-10 object-contain"
+                  className="h-14 w-16 object-contain"
                 />
                 <h2 className="text-xl font-display font-bold text-white">SIDE NGO</h2>
               </Link>
