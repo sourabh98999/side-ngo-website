@@ -1,16 +1,7 @@
 import nodemailer from "nodemailer";
-import { db } from "@workspace/db";
-import { sql } from "drizzle-orm";
 
-async function getSetting(key: string): Promise<string> {
-  try {
-    const rows = await db.execute(sql`SELECT value FROM site_settings WHERE key = ${key}`);
-    const row = (rows.rows as { value: string }[])[0];
-    return row?.value ?? "";
-  } catch {
-    return "";
-  }
-}
+const NOTIFY_EMAIL = "sidevinayabhawan@gmail.com";
+const SMTP_FROM_ADDR = "side.ngo.official@gmail.com";
 
 function createTransport() {
   const host = process.env.SMTP_HOST;
@@ -37,9 +28,6 @@ export async function sendOrderNotification(order: {
   totalAmount: string | number;
   id?: number;
 }) {
-  const toEmail = await getSetting("order_notification_email");
-  if (!toEmail) return { sent: false, reason: "No order notification email configured" };
-
   const transport = createTransport();
   if (!transport) return { sent: false, reason: "SMTP not configured" };
 
@@ -53,11 +41,9 @@ export async function sendOrderNotification(order: {
     itemsList = order.items;
   }
 
-  const fromAddr = process.env.SMTP_FROM ?? process.env.SMTP_USER ?? "noreply@sidengoindia.org";
-
   await transport.sendMail({
-    from: `SIDE NGO <${fromAddr}>`,
-    to: toEmail,
+    from: `SIDE NGO <${SMTP_FROM_ADDR}>`,
+    to: NOTIFY_EMAIL,
     subject: `New Order #${order.id ?? "—"} from ${order.fullName}`,
     text: `
 New Order Received — SIDE NGO
@@ -113,17 +99,12 @@ export async function sendVolunteerNotification(data: {
   area: string;
   message: string;
 }) {
-  const toEmail = await getSetting("volunteer_notification_email");
-  if (!toEmail) return { sent: false, reason: "No volunteer notification email configured" };
-
   const transport = createTransport();
   if (!transport) return { sent: false, reason: "SMTP not configured" };
 
-  const fromAddr = process.env.SMTP_FROM ?? process.env.SMTP_USER ?? "noreply@sidengoindia.org";
-
   await transport.sendMail({
-    from: `SIDE NGO <${fromAddr}>`,
-    to: toEmail,
+    from: `SIDE NGO <${SMTP_FROM_ADDR}>`,
+    to: NOTIFY_EMAIL,
     subject: `New Volunteer Application from ${data.name}`,
     text: `
 New Volunteer Application — SIDE NGO
