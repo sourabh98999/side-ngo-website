@@ -94,8 +94,8 @@ export default function About() {
             className="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-muted relative"
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/hero-about.jpg`}
-              alt="Community support"
+              src="/group-photo.jpg"
+              alt="SIDE NGO group photo"
               className="w-full h-full object-cover"
             />
           </motion.div>
