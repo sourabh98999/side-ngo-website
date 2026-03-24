@@ -90,9 +90,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex justify-between items-center">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/30 group-hover:scale-105 transition-transform">
-                <HeartHandshake className="w-7 h-7" />
-              </div>
+              <img
+                src="/side-logo.png"
+                alt="SIDE NGO Logo"
+                className="h-12 w-12 object-contain group-hover:scale-105 transition-transform"
+              />
               <div>
                 <h1 className="text-2xl font-display font-bold text-foreground leading-none tracking-tight">SIDE</h1>
               </div>
