@@ -394,7 +394,7 @@ export default function Home() {
                         </span>
                       </div>
                       <button
-                        onClick={() => addItem({ id: product.id, name: product.name, price: Number(product.price), imageUrl: product.imageUrl ?? undefined })}
+                        onClick={() => addItem(product)}
                         className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:shadow-md hover:-translate-y-0.5 transition-all"
                       >
                         Add to Cart
