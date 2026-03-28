@@ -73,9 +73,7 @@ export default function JoinUs() {
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Phone</h4>
-                  <p className="text-muted-foreground text-sm mt-1">011- 29957270 |
-                  +91 7042136250 |
-                  +91 9540763704</p>
+                  <p className="text-muted-foreground text-sm mt-1">+91  8810549812 | +91 7042136250 | +91 9310852889</p>
                 </div>
               </div>
               <div className="flex gap-4">
