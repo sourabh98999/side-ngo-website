@@ -80,6 +80,8 @@ export default function About() {
             src="/group-photo.jpg"
             alt="SIDE NGO group photo"
             className="w-full h-auto block"
+            loading="eager"
+            decoding="async"
           />
         </motion.div>
       </div>
