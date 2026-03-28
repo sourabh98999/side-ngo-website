@@ -81,6 +81,7 @@ export default function About() {
             alt="SIDE NGO group photo"
             className="w-full h-auto block"
             loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
         </motion.div>

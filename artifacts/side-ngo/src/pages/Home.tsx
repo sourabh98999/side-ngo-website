@@ -162,6 +162,9 @@ export default function Home() {
               alt="Happy rural Indian women and children"
               className="w-full h-full object-cover"
               style={{ minHeight: 320 }}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-background/20" />
