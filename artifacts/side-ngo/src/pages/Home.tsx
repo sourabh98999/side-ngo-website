@@ -280,9 +280,10 @@ export default function Home() {
           ) : latestEvents.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {latestEvents.map((event) => (
-                <div
+                <Link
                   key={event.id}
-                  className="group rounded-3xl overflow-hidden bg-background border border-border shadow-md hover:shadow-xl transition-all duration-300"
+                  href="/events"
+                  className="group rounded-3xl overflow-hidden bg-background border border-border shadow-md hover:shadow-xl transition-all duration-300 block cursor-pointer"
                 >
                   <div className="h-48 bg-muted relative overflow-hidden">
                     {event.driveImageUrl ? (
@@ -310,7 +311,7 @@ export default function Home() {
                       {event.location}
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           ) : (
@@ -352,12 +353,12 @@ export default function Home() {
           ) : featuredProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {featuredProducts.map((product) => (
+                <Link key={product.id} href="/products" className="block">
                 <motion.div
-                  key={product.id}
                   initial={{ opacity: 0, scale: 0.97 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  className="group rounded-3xl overflow-hidden bg-background border border-border shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group rounded-3xl overflow-hidden bg-background border border-border shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
                 >
                   <div className="h-52 bg-muted relative overflow-hidden">
                     {product.imageUrl ? (
@@ -403,7 +404,7 @@ export default function Home() {
                       </div>
                       <button
                         disabled={!product.inStock}
-                        onClick={() => product.inStock && addItem(product)}
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); product.inStock && addItem(product); }}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                           product.inStock
                             ? 'bg-primary text-white hover:shadow-md hover:-translate-y-0.5'
@@ -415,6 +416,7 @@ export default function Home() {
                     </div>
                   </div>
                 </motion.div>
+                </Link>
               ))}
             </div>
           ) : (
