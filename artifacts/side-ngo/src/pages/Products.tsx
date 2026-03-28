@@ -313,7 +313,7 @@ export default function Products() {
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="text-xs text-primary font-bold uppercase tracking-wider mb-2">{product.categoryName}</div>
                       <h3 className="text-xl font-bold mb-2">{product.name}</h3>
-                      <p className="text-muted-foreground text-sm flex-1 mb-6 line-clamp-2">{product.description}</p>
+                      <p className="text-muted-foreground text-sm flex-1 mb-6">{product.description}</p>
 
                       <div className="flex items-center justify-between mt-auto">
                         <div className="flex flex-col">
