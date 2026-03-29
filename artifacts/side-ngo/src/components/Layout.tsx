@@ -60,19 +60,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const socialLinks = [
     {
       icon: FacebookIcon,
-      url: settings?.facebook_url || '',
+      url: 'https://www.facebook.com/SideNgo1/',
       label: 'Facebook',
       hoverColor: 'hover:bg-blue-600',
     },
     {
       icon: InstagramIcon,
-      url: settings?.instagram_url || '',
+      url: 'https://www.instagram.com/sidengo1/',
       label: 'Instagram',
       hoverColor: 'hover:bg-pink-600',
     },
     {
       icon: YoutubeIcon,
-      url: settings?.youtube_url || '',
+      url: 'https://www.youtube.com/@SideNgo-1',
       label: 'YouTube',
       hoverColor: 'hover:bg-red-600',
     },

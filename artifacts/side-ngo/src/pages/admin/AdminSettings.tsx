@@ -1,13 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { AdminLayout } from '@/components/AdminLayout';
 import { useSettings, useUpdateSettings } from '@/hooks/use-settings';
 import { useForm } from 'react-hook-form';
-import { Bell, CheckCircle, Globe, Mail, Phone } from 'lucide-react';
+import { Bell, CheckCircle, ExternalLink, Facebook, Instagram, Phone, Youtube } from 'lucide-react';
 
 type SettingsForm = {
-  facebook_url: string;
-  instagram_url: string;
-  youtube_url: string;
   contact_email: string;
   contact_phone: string;
   contact_address: string;
@@ -52,9 +49,6 @@ export default function AdminSettings() {
 
   const { register, handleSubmit, reset, formState: { isDirty, isSubmitting } } = useForm<SettingsForm>({
     defaultValues: {
-      facebook_url: '',
-      instagram_url: '',
-      youtube_url: '',
       contact_email: '',
       contact_phone: '',
       contact_address: '',
@@ -64,9 +58,6 @@ export default function AdminSettings() {
   useEffect(() => {
     if (settings) {
       reset({
-        facebook_url: settings.facebook_url || '',
-        instagram_url: settings.instagram_url || '',
-        youtube_url: settings.youtube_url || '',
         contact_email: settings.contact_email || '',
         contact_phone: settings.contact_phone || '',
         contact_address: settings.contact_address || '',
@@ -91,7 +82,7 @@ export default function AdminSettings() {
     <AdminLayout>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-800">Website Settings</h1>
-        <p className="text-gray-500 mt-1">Manage contact info and social links for the website.</p>
+        <p className="text-gray-500 mt-1">Manage contact information for the website.</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-2xl">
@@ -124,38 +115,33 @@ export default function AdminSettings() {
           </div>
         </div>
 
-        {/* Social Links */}
-        <SectionCard
-          icon={Globe}
-          title="Social Media Links"
-          description="Links shown in the website footer"
-          color="bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700"
-        >
-          <Field label="Facebook URL">
-            <input
-              {...register('facebook_url')}
-              type="url"
-              placeholder="https://facebook.com/your-page"
-              className={inputClass}
-            />
-          </Field>
-          <Field label="Instagram URL">
-            <input
-              {...register('instagram_url')}
-              type="url"
-              placeholder="https://instagram.com/your-handle"
-              className={inputClass}
-            />
-          </Field>
-          <Field label="YouTube URL">
-            <input
-              {...register('youtube_url')}
-              type="url"
-              placeholder="https://youtube.com/@your-channel"
-              className={inputClass}
-            />
-          </Field>
-        </SectionCard>
+        {/* Social Media — Info Only */}
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-3 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700">
+            <ExternalLink className="w-5 h-5" />
+            <div>
+              <h2 className="text-base font-semibold">Social Media Links</h2>
+              <p className="text-xs opacity-75 mt-0.5">Links shown in the website footer</p>
+            </div>
+          </div>
+          <div className="p-6 space-y-3">
+            {[
+              { icon: Facebook, label: 'Facebook', url: 'https://www.facebook.com/SideNgo1/', color: 'text-blue-600 bg-blue-50' },
+              { icon: Instagram, label: 'Instagram', url: 'https://www.instagram.com/sidengo1/', color: 'text-pink-600 bg-pink-50' },
+              { icon: Youtube, label: 'YouTube', url: 'https://www.youtube.com/@SideNgo-1', color: 'text-red-600 bg-red-50' },
+            ].map(({ icon: Icon, label, url, color }) => (
+              <div key={label} className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 bg-gray-50">
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${color}`}>
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">{label}</p>
+                  <a href={url} target="_blank" rel="noreferrer" className="text-sm text-blue-600 hover:underline truncate block">{url}</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Contact Info */}
         <SectionCard
@@ -196,7 +182,7 @@ export default function AdminSettings() {
             disabled={!isDirty || isSubmitting}
             className="px-8 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           >
-            {isSubmitting ? 'Saving...' : 'Save All Settings'}
+            {isSubmitting ? 'Saving...' : 'Save Settings'}
           </button>
           {updateSettings.isSuccess && !isDirty && (
             <span className="text-green-600 text-sm font-medium flex items-center gap-1">
