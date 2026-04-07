@@ -15,6 +15,7 @@ const patronSlides = [
     initials: 'SF',
     cardFrom: '#5bbf96',
     cardTo: '#3da67e',
+    glow: 'rgba(91,191,150,0.55)',
   },
   {
     name: 'Fr. Henri Chaumont',
@@ -24,6 +25,7 @@ const patronSlides = [
     initials: 'HC',
     cardFrom: '#f97340',
     cardTo: '#e85e28',
+    glow: 'rgba(249,115,64,0.55)',
   },
   {
     name: 'Mdm. Carre De Malberg',
@@ -33,6 +35,7 @@ const patronSlides = [
     initials: 'CM',
     cardFrom: '#5bbf96',
     cardTo: '#3da67e',
+    glow: 'rgba(91,191,150,0.55)',
   },
   {
     name: 'Mother Marie Gertrude',
@@ -42,6 +45,7 @@ const patronSlides = [
     initials: 'MG',
     cardFrom: '#7ea8d4',
     cardTo: '#5b8fc2',
+    glow: 'rgba(126,168,212,0.55)',
   },
 ];
 
@@ -217,7 +221,11 @@ export default function About() {
                   animate="center"
                   exit="exit"
                   transition={{ duration: 0.45, ease: 'easeInOut' }}
-                  className="flex flex-col sm:flex-row items-center gap-6 bg-card border border-border rounded-3xl p-6 sm:p-10 shadow-lg"
+                  className="flex flex-col sm:flex-row items-center gap-6 bg-card rounded-3xl p-6 sm:p-10 transition-shadow duration-500"
+                  style={{
+                    border: `1.5px solid ${slide.cardFrom}`,
+                    boxShadow: `0 0 12px ${slide.glow}, 0 0 32px ${slide.glow}, 0 0 60px ${slide.glow.replace('0.55','0.25')}, inset 0 0 10px ${slide.glow.replace('0.55','0.08')}`,
+                  }}
                 >
                   {/* Photo */}
                   <div className="shrink-0 w-40 h-52 sm:w-48 sm:h-60 rounded-2xl overflow-hidden bg-muted flex items-center justify-center shadow-md">
