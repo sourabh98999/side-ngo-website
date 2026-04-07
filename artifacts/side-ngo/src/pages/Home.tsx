@@ -110,7 +110,7 @@ export default function Home() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-300">Brighter Future</span>
               </h1>
               <p className="text-lg md:text-xl text-white/80 mb-10 leading-relaxed">
-                Founded by SMMI sisters, SIDE is dedicated to the holistic development and empowerment of women and children in marginalized communities of New Delhi.
+                Founded by SMMI sisters, SIDE is dedicated to the holistic development and empowerment of Women, Youth and Children in marginalized communities of New Delhi.
               </p>
               <div className="flex flex-col sm:flex-row items-start gap-4">
                 <Link
