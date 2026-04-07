@@ -106,6 +106,22 @@ export default function About() {
               from a small initiative to a structured organization deeply rooted in the communities of New Delhi.
             </p>
           </motion.div>
+
+          {/* History Infographic */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="mt-12 rounded-3xl overflow-hidden shadow-xl border border-border"
+          >
+            <img
+              src="/side-history.png"
+              alt="SIDE Genesis and History — Story of relentless faith of people and love of Jesus"
+              className="w-full h-auto block"
+              loading="lazy"
+            />
+          </motion.div>
         </div>
 
         {/* Patron Saint */}
