@@ -106,8 +106,8 @@ export default function Home() {
             >
               <span className="inline-block py-1.5 px-4 rounded-full bg-primary/25 border border-primary/40 text-white font-semibold text-sm mb-6 uppercase tracking-wider backdrop-blur-sm">Since 1975</span>
               <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
-                Working Towards a<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-300">Brighter Future</span>
+                Working Towards a{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-300 block">Brighter Future</span>
               </h1>
               <p className="text-lg md:text-xl text-white/80 mb-10 leading-relaxed">
                 Founded by SMMI sisters, SIDE is dedicated to the holistic development and empowerment of Women, Youth and Children in marginalized communities of New Delhi.
