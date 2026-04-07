@@ -105,7 +105,7 @@ export default function Home() {
               transition={{ duration: 0.9 }}
             >
               <span className="inline-block py-1.5 px-4 rounded-full bg-primary/25 border border-primary/40 text-white font-semibold text-sm mb-6 uppercase tracking-wider backdrop-blur-sm">Since 1975</span>
-              <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
+              <h1 className="text-[clamp(1.6rem,6.5vw,3rem)] sm:text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight">
                 Working Towards a{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-300 block">Brighter Future</span>
               </h1>
