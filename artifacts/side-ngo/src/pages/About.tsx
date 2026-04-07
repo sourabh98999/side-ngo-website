@@ -1,10 +1,49 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Layout } from '@/components/Layout';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, Laptop, DollarSign, Baby, ShieldCheck, HandHeart,
-  Star, Award, Scale, Users, Heart
+  Star, Award, Scale, Users, Heart, ChevronLeft, ChevronRight
 } from 'lucide-react';
+
+const patronSlides = [
+  {
+    name: 'St. Francis De Sales',
+    role: 'Our Patron Saint',
+    desc: 'He taught us through his exemplary life, teachings and writings to follow Jesus who is meek and humble of heart and witness His love through salesian virtues of Love, Simplicity, Amenity, Hospitality, Kindness.',
+    image: '/patron-st-francis.jpg',
+    initials: 'SF',
+    cardFrom: '#5bbf96',
+    cardTo: '#3da67e',
+  },
+  {
+    name: 'Fr. Henri Chaumont',
+    role: 'Founder D.S.F.S',
+    desc: 'Our Founder who gave us the beautiful charism to live the Gospel and to spread its spirit as Salesian Missionaries of Mary Immaculate. He gave us the Motto "Be Mary".',
+    image: '/patron-henri.jpg',
+    initials: 'HC',
+    cardFrom: '#f97340',
+    cardTo: '#e85e28',
+  },
+  {
+    name: 'Mdm. Carre De Malberg',
+    role: 'Co Foundress DSFS',
+    desc: 'She co-founded the Daughters of St. Francis de Sales and dedicated her life to spreading the Salesian spirit of gentleness and charity among all people.',
+    image: '/patron-malberg.jpg',
+    initials: 'CM',
+    cardFrom: '#5bbf96',
+    cardTo: '#3da67e',
+  },
+  {
+    name: 'Mother Marie Gertrude',
+    role: 'Servant of God, Co Foundress of SMMI',
+    desc: 'She is the first mother who came to India from France and began the missionary activities, thus our religious branch is born as Salesian Missionaries of Mary Immaculate [SMMI].',
+    image: '/patron-gertrude.jpg',
+    initials: 'MG',
+    cardFrom: '#7ea8d4',
+    cardTo: '#5b8fc2',
+  },
+];
 
 const programs = [
   {
@@ -58,6 +97,25 @@ const programs = [
 ];
 
 export default function About() {
+  const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const total = patronSlides.length;
+
+  const goTo = useCallback((idx: number, dir: number) => {
+    setDirection(dir);
+    setCurrent((idx + total) % total);
+  }, [total]);
+
+  const prev = useCallback(() => goTo(current - 1, -1), [current, goTo]);
+  const next = useCallback(() => goTo(current + 1, 1), [current, goTo]);
+
+  useEffect(() => {
+    const timer = setInterval(() => goTo(current + 1, 1), 3000);
+    return () => clearInterval(timer);
+  }, [current, goTo]);
+
+  const slide = patronSlides[current];
+
   return (
     <Layout>
       {/* Header */}
@@ -124,15 +182,90 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Patron Saint */}
-        <div className="bg-card rounded-3xl p-10 lg:p-16 border border-border shadow-lg mb-24">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-display font-bold mb-6 text-foreground">Our Patron Saint</h2>
-            <h3 className="text-xl font-medium text-primary mb-6">St. Francis De Sales</h3>
-            <p className="text-lg text-muted-foreground italic leading-relaxed">
-              "He taught us through his exemplary life, teachings and writings to follow Jesus who is meek and humble of heart
-              and witness His love through salesian virtues of Love, Simplicity, Amenity, Hospitality, Kindness."
-            </p>
+        {/* Patron / Founders Carousel */}
+        <div className="mb-24">
+          <h2 className="text-4xl font-display font-bold text-center mb-12">Our Inspirations</h2>
+
+          <div className="relative flex items-center gap-3">
+            {/* Prev arrow */}
+            <button
+              onClick={prev}
+              className="shrink-0 w-10 h-10 rounded-full bg-card border border-border shadow flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            {/* Slide area */}
+            <div className="flex-1 overflow-hidden rounded-3xl">
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
+                <motion.div
+                  key={current}
+                  custom={direction}
+                  variants={{
+                    enter: (d: number) => ({ x: d > 0 ? 80 : -80, opacity: 0 }),
+                    center: { x: 0, opacity: 1 },
+                    exit: (d: number) => ({ x: d > 0 ? -80 : 80, opacity: 0 }),
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.45, ease: 'easeInOut' }}
+                  className="flex flex-col sm:flex-row items-center gap-6 bg-card border border-border rounded-3xl p-6 sm:p-10 shadow-lg"
+                >
+                  {/* Photo */}
+                  <div className="shrink-0 w-40 h-52 sm:w-48 sm:h-60 rounded-2xl overflow-hidden bg-muted flex items-center justify-center shadow-md">
+                    <img
+                      src={slide.image}
+                      alt={slide.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fb = e.currentTarget.nextSibling as HTMLElement;
+                        if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }
+                      }}
+                    />
+                    <div className="hidden w-full h-full items-center justify-center text-4xl font-bold text-white"
+                      style={{ background: `linear-gradient(135deg, ${slide.cardFrom}, ${slide.cardTo})` }}>
+                      {slide.initials}
+                    </div>
+                  </div>
+
+                  {/* Content card */}
+                  <div
+                    className="flex-1 rounded-2xl p-7 sm:p-10 text-white text-center sm:text-left"
+                    style={{ background: `linear-gradient(135deg, ${slide.cardFrom}, ${slide.cardTo})` }}
+                  >
+                    <h3 className="text-2xl sm:text-3xl font-display font-bold mb-1 tracking-wide">{slide.name}</h3>
+                    <p className="text-white/80 font-semibold text-base mb-5 uppercase tracking-wider">{slide.role}</p>
+                    {slide.desc && (
+                      <p className="text-white/90 leading-relaxed text-sm sm:text-base italic">{slide.desc}</p>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Next arrow */}
+            <button
+              onClick={next}
+              className="shrink-0 w-10 h-10 rounded-full bg-card border border-border shadow flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+              aria-label="Next"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Dot indicators */}
+          <div className="flex justify-center gap-2 mt-6">
+            {patronSlides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i, i > current ? 1 : -1)}
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === current ? 'bg-primary w-6' : 'bg-muted-foreground/30'}`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
           </div>
         </div>
 
