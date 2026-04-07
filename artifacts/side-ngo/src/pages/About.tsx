@@ -11,7 +11,7 @@ const patronSlides = [
     name: 'St. Francis De Sales',
     role: 'Our Patron Saint',
     desc: 'He taught us through his exemplary life, teachings and writings to follow Jesus who is meek and humble of heart and witness His love through salesian virtues of Love, Simplicity, Amenity, Hospitality, Kindness.',
-    image: '/patron-st-francis.png',
+    image: '/patron-st-francis.jpg',
     initials: 'SF',
     cardFrom: '#5bbf96',
     cardTo: '#3da67e',
@@ -20,7 +20,7 @@ const patronSlides = [
     name: 'Fr. Henri Chaumont',
     role: 'Founder D.S.F.S',
     desc: 'Our Founder who gave us the beautiful charism to live the Gospel and to spread its spirit as Salesian Missionaries of Mary Immaculate. He gave us the Motto "Be Mary".',
-    image: '/patron-henri.png',
+    image: '/patron-henri.jpg',
     initials: 'HC',
     cardFrom: '#f97340',
     cardTo: '#e85e28',
@@ -29,7 +29,7 @@ const patronSlides = [
     name: 'Mdm. Carre De Malberg',
     role: 'Co Foundress DSFS',
     desc: 'She co-founded the Daughters of St. Francis de Sales and dedicated her life to spreading the Salesian spirit of gentleness and charity among all people.',
-    image: '/patron-malberg.png',
+    image: '/patron-malberg.jpg',
     initials: 'CM',
     cardFrom: '#5bbf96',
     cardTo: '#3da67e',
@@ -38,7 +38,7 @@ const patronSlides = [
     name: 'Mother Marie Gertrude',
     role: 'Servant of God, Co Foundress of SMMI',
     desc: 'She is the first mother who came to India from France and began the missionary activities, thus our religious branch is born as Salesian Missionaries of Mary Immaculate [SMMI].',
-    image: '/patron-gertrude.png',
+    image: '/patron-gertrude.jpg',
     initials: 'MG',
     cardFrom: '#7ea8d4',
     cardTo: '#5b8fc2',
@@ -115,6 +115,10 @@ export default function About() {
     const timer = setInterval(() => goTo(current + 1, 1), 4000);
     return () => clearInterval(timer);
   }, [current, goTo, paused]);
+
+  useEffect(() => {
+    patronSlides.forEach(s => { const img = new Image(); img.src = s.image; });
+  }, []);
 
   const slide = patronSlides[current];
 
