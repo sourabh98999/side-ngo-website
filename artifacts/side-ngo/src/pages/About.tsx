@@ -99,6 +99,7 @@ const programs = [
 export default function About() {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [paused, setPaused] = useState(false);
   const total = patronSlides.length;
 
   const goTo = useCallback((idx: number, dir: number) => {
@@ -106,13 +107,14 @@ export default function About() {
     setCurrent((idx + total) % total);
   }, [total]);
 
-  const prev = useCallback(() => goTo(current - 1, -1), [current, goTo]);
-  const next = useCallback(() => goTo(current + 1, 1), [current, goTo]);
+  const prev = useCallback(() => { setPaused(true); goTo(current - 1, -1); }, [current, goTo]);
+  const next = useCallback(() => { setPaused(true); goTo(current + 1, 1); }, [current, goTo]);
 
   useEffect(() => {
-    const timer = setInterval(() => goTo(current + 1, 1), 3000);
+    if (paused) return;
+    const timer = setInterval(() => goTo(current + 1, 1), 4000);
     return () => clearInterval(timer);
-  }, [current, goTo]);
+  }, [current, goTo, paused]);
 
   const slide = patronSlides[current];
 
