@@ -206,8 +206,15 @@ export default function About() {
               <ChevronLeft className="w-5 h-5" />
             </button>
 
-            {/* Slide area */}
-            <div className="flex-1 overflow-hidden rounded-3xl">
+            {/* Slide area — outer div holds the glow, inner clips the slide animation */}
+            <div
+              className="flex-1 rounded-3xl transition-all duration-500"
+              style={{
+                border: `1.5px solid ${slide.cardFrom}`,
+                boxShadow: `0 0 12px ${slide.glow}, 0 0 32px ${slide.glow}, 0 0 60px ${slide.glow.replace('0.55','0.25')}, inset 0 0 10px ${slide.glow.replace('0.55','0.08')}`,
+              }}
+            >
+              <div className="overflow-hidden rounded-3xl">
               <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <motion.div
                   key={current}
@@ -221,11 +228,7 @@ export default function About() {
                   animate="center"
                   exit="exit"
                   transition={{ duration: 0.45, ease: 'easeInOut' }}
-                  className="flex flex-col sm:flex-row items-center gap-6 bg-card rounded-3xl p-6 sm:p-10 transition-shadow duration-500"
-                  style={{
-                    border: `1.5px solid ${slide.cardFrom}`,
-                    boxShadow: `0 0 12px ${slide.glow}, 0 0 32px ${slide.glow}, 0 0 60px ${slide.glow.replace('0.55','0.25')}, inset 0 0 10px ${slide.glow.replace('0.55','0.08')}`,
-                  }}
+                  className="flex flex-col sm:flex-row items-center gap-6 bg-card rounded-3xl p-6 sm:p-10"
                 >
                   {/* Photo */}
                   <div className="shrink-0 w-40 h-52 sm:w-48 sm:h-60 rounded-2xl overflow-hidden bg-muted flex items-center justify-center shadow-md">
@@ -258,6 +261,7 @@ export default function About() {
                   </div>
                 </motion.div>
               </AnimatePresence>
+              </div>
             </div>
 
             {/* Next arrow */}
