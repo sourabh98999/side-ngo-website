@@ -281,7 +281,7 @@ export default function Events() {
                       <MapPin className="w-3.5 h-3.5 text-primary" />
                       {event.location}
                     </div>
-                    <p className="text-secondary leading-relaxed text-sm flex-1">
+                    <p className="text-secondary font-medium leading-relaxed text-sm flex-1">
                       {event.description}
                     </p>
                   </div>
