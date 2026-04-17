@@ -7,6 +7,10 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+app.get('/health', (_req, res) => {
+  res.status(200).send('OK');
+});
+
 app.use(
   pinoHttp({
     logger,
